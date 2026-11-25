@@ -252,7 +252,70 @@
             font-family: 'Courier New', monospace;
             font-size: 11px;
         }
+
+        .step-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; color: var(--banco-blue); margin: 24px 0 12px; }
+        .step-title:first-child { margin-top: 0; }
+        .step-title span { background: var(--banco-blue); color: #fff; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+        .help { font-size: 12px; color: #4a5568; margin: -4px 0 12px; }
+        .preview { margin-top: 18px; padding: 10px 14px; background: #f8fafc; border: 1px dashed var(--border-color); border-radius: 6px; font-size: 13px; }
+        .preview span { font-weight: 700; color: #4a5568; }
+        .preview code { font-size: 13px; color: var(--banco-blue); font-weight: 700; }
+        .pieza { background: #f0fdf4; border: 1px solid var(--banco-green); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+        .pieza-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--banco-blue); }
+        .pieza-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+        .pieza-grid.medios { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+        .pieza-prev { margin-top: 10px; font-size: 12px; font-weight: 700; color: #4a5568; }
+        .pieza-prev code { font-size: 12px; color: #2f855a; }
+        .combo-box { background: #fff; border: 1px dashed #93c5fd; border-radius: 6px; padding: 10px; margin-bottom: 10px; }
+        .combo-note { font-size: 12px; color: #1e40af; background: #fff; border: 1px dashed #93c5fd; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; }
+        .combo-box strong { font-size: 12px; color: #1e40af; display: block; margin-bottom: 6px; }
+        .combo-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 6px; align-items: center; }
+        .combo-row select { margin-top: 0; }
+        .mini-btn { background: #edf2f7; border: 1px solid var(--border-color); border-radius: 4px; padding: 6px 10px; cursor: pointer; font-size: 12px; }
+        .mini-btn.add { margin-top: 4px; }
+        .mini-btn:disabled { opacity: .4; cursor: not-allowed; }
+        .remove-btn { background: #fee2e2; color: #991b1b; border: none; border-radius: 4px; padding: 4px 8px; cursor: pointer; font-size: 12px; }
+        .secondary-btn { width: 100%; background: #fff; color: var(--banco-blue); border: 2px dashed var(--banco-blue); padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 13px; }
+        .secondary-btn:hover { background: #eff6ff; }
+        .seg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; margin-top: 4px; background: #fff; }
+        .seg-item { display: flex !important; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; text-transform: none !important; margin: 0 !important; cursor: pointer; color: var(--text-color); letter-spacing: 0; }
+        .seg-item input { width: 16px; height: 16px; margin: 0; flex-shrink: 0; }
+        .paste-box { background: #f8fafc; border: 1px dashed var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+        .paste-box textarea { width: 100%; font-family: 'Courier New', monospace; font-size: 12px; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; margin: 6px 0 8px; box-sizing: border-box; }
+        .paquete-card { background: #fffbeb; border-color: #fcd34d; }
+        .journey-card.compact { padding: 8px 12px; margin-bottom: 6px; }
+        .journey-card.con-error { background: #fef2f2; border-color: #fca5a5; }
+        .journey-row { display: grid; grid-template-columns: 28px 1fr 180px auto auto; gap: 8px; align-items: center; }
+        .journey-row input, .journey-row select { margin: 0; font-family: 'Courier New', monospace; font-size: 12px; }
+        .journey-row select { font-family: inherit; }
+        .journey-card .detalle { display: none; margin-top: 8px; }
+        .journey-card.abierto .detalle { display: grid; }
+        .aviso { font-size: 11px; color: #4a5568; margin-top: 4px; }
+        .aviso.error { color: #b91c1c; font-weight: 700; }
+        @media (max-width: 700px) { .journey-row { grid-template-columns: 24px 1fr; } }
+        .journey-row.fijo { grid-template-columns: 28px 1fr auto auto; }
+        .fijos-lista { display: none; margin-top: 8px; line-height: 2; }
+        .journey-card.abierto .fijos-lista { display: block; }
+        .fijos-lista code { font-size: 11px; background: #fff; border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 6px; }
+        .fijos-lista code.mal { border-color: #fca5a5; color: #b91c1c; }
+        .journey-card { background: #eff6ff; border-color: #93c5fd; }
+        .formula { background: #f8fafc; border-left: 4px solid var(--banco-blue); padding: 12px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px; margin-bottom: 10px; font-weight: 700; }
+        .codes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; font-size: 12px; }
+        .codes-col { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; line-height: 1.7; }
+        .codes-col strong { display: block; color: var(--banco-blue); margin-bottom: 4px; }
+        @media (max-width: 600px) { body { padding: 8px; } .container { padding: 16px; } .header-app { flex-direction: column; gap: 6px; align-items: flex-start; } .title-app { text-align: left; } .combo-row { grid-template-columns: 1fr 1fr; } }
+
+        .combo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px; }
+        .combo-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; min-height: 38px; }
+        .combo-item.on { border-color: #93c5fd; background: #eff6ff; }
+        .combo-item label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; font-weight: 600; text-transform: none; cursor: pointer; white-space: nowrap; }
+        .combo-item input[type=checkbox] { width: 16px; height: 16px; margin: 0; }
+        .combo-item select { width: auto; max-width: 150px; margin: 0; padding: 4px 6px; font-size: 12px; }
+        .url-row { display: grid; grid-template-columns: 60px 1fr; gap: 8px; align-items: center; margin-top: 4px; }
+        .url-row span { font-size: 11px; font-weight: 700; color: #1e40af; }
+        .url-row input { margin-top: 0; }
     </style>
+
 </head>
 <body>
 
@@ -270,11 +333,12 @@
 
     <!-- TAB 1: GENERADOR -->
     <div id="tab-generador" class="tab-content active">
+
+        <div class="step-title"><span>1</span> El journey</div>
         <div class="grid">
-            <!-- Diligenciado por (solo para el histórico en Sheets, NO entra en naming ni UTM) -->
             <div>
                 <label>Diligenciado por *</label>
-                <select id="diligenciado_por" onchange="gestionarOpCultura('diligenciado_por')">
+                <select id="diligenciado_por" onchange="gestionarOtro('diligenciado_por')">
                     <option value="">--Selecciona tu nombre--</option>
                     <option value="Diego">Diego</option>
                     <option value="Alonso">Alonso</option>
@@ -292,160 +356,51 @@
                 </select>
                 <input type="text" id="diligenciado_por_custom" class="custom-input" placeholder="Escribe tu nombre">
             </div>
-
-            <!-- Journey Number -->
             <div>
-                <label>Journey Number</label>
-                <input type="text" id="journey_num" placeholder="j1" value="j1">
+                <label>N° de Journey *</label>
+                <input type="number" id="journey_num" min="1" max="999" placeholder="Ej: 5">
             </div>
-
-            <!-- Segmento (con opción en blanco) -->
             <div>
-                <label>Segmento</label>
-                <select id="segmento" onchange="gestionarOpCultura('segmento')">
-                    <option value="">--En blanco--</option>
-                    <option value="per">PER - Personal</option>
-                    <option value="mic">MIC - Microempresa</option>
-                    <option value="pym">PYM - PyME</option>
-                    <option value="pen">PEN - Pensionados</option>
-                    <option value="CUSTOM">➕ Custom</option>
-                </select>
-                <input type="text" id="segmento_custom" class="custom-input" placeholder="Escribe valor custom">
+                <label>Segmento *</label>
+                <select id="tribu"></select>
             </div>
-
-            <!-- Línea Presupuestal -->
             <div>
-                <label>Línea Presupuestal</label>
-                <select id="linea_presupuestal" onchange="gestionarOpCultura('linea_presupuestal')">
-                    <option value="">--Selecciona--</option>
-                    <option value="bau">BAU - Adquisición</option>
-                    <option value="con">CON - Conservación</option>
-                    <option value="rea">REA - Reactivación</option>
-                    <option value="prof">PROF - Profundización</option>
-                    <option value="fid">FID - Fidelización</option>
-                    <option value="onb">ONB - Onboarding</option>
-                    <option value="cmi">CMI - CMI</option>
-                    <option value="otr">OTR - Otras campañas</option>
-                    <option value="tx">TX - Transaccionalidad</option>
-                    <option value="CUSTOM">➕ Custom</option>
-                </select>
-                <input type="text" id="linea_presupuestal_custom" class="custom-input" placeholder="Escribe valor custom">
+                <label>Línea presupuestal *</label>
+                <select id="linea"></select>
             </div>
-
-            <!-- Producto (ANTES que Campaña) -->
             <div>
-                <label>Producto</label>
-                <select id="producto" onchange="gestionarOpCultura('producto'); actualizarOpcionesTipoBase()">
-                    <option value="">--Selecciona--</option>
-                    <option value="cad">CAD - Cuentamiga</option>
-                    <option value="tdc">TDC - Tarjeta de crédito</option>
-                    <option value="crd">CRD - Crédito Libre inversión</option>
-                    <option value="viv">VIV - Vivienda</option>
-                    <option value="rem">REM - Remesas</option>
-                    <option value="nga">NGA - Negocio Amigo</option>
-                    <option value="fics">FICS - FICS</option>
-                    <option value="cdt">CDT - CDT</option>
-                    <option value="prd">PRD - Microcrédito</option>
-                    <option value="nbe">NBE - Siguiente mejor experiencia</option>
-                    <option value="CUSTOM">➕ Custom</option>
-                </select>
-                <input type="text" id="producto_custom" class="custom-input" placeholder="Escribe valor custom">
+                <label>Producto principal *</label>
+                <select id="producto"></select>
             </div>
-
-            <!-- Campaña (DESPUÉS de Producto) -->
+            <div id="accion_journey_box">
+                <label>Acción del journey</label>
+                <select id="accion_journey"></select>
+            </div>
             <div>
-                <label>Campaña</label>
-                <select id="campana" onchange="gestionarOpCultura('campana')">
-                    <option value="">--Selecciona--</option>
-                    <option value="tyg">TYG - Transa y gana</option>
-                    <option value="pam">PAM - Premio amigo</option>
-                    <option value="mcd">MCD - Mastercard</option>
-                    <option value="nbe">NBE - Siguiente mejor experiencia</option>
-                    <option value="etn">ETN - Equipemos tu negocio</option>
-                    <option value="mpa">MPA - Mi Pago Amigo</option>
-                    <option value="alc">ALC - Apertura Alcancia</option>
-                    <option value="siigo">SIIGO - SIIGO</option>
-                    <option value="hop">HOP - Hola perdido</option>
-                    <option value="xpay">XPAY - XPay</option>
-                    <option value="CUSTOM">➕ Custom</option>
-                </select>
-                <input type="text" id="campana_custom" class="custom-input" placeholder="Escribe valor custom">
+                <label>Tipo de base</label>
+                <select id="tipo_base"></select>
             </div>
-
-            <!-- Tipo de Base (dinámico según producto) -->
+            <div id="combo_journey_box" class="full-width" style="display:none;"></div>
             <div>
-                <label>Tipo de Base</label>
-                <select id="tipo_base" onchange="gestionarOpCultura('tipo_base')">
-                    <option value="">--Sin tipo--</option>
-                </select>
-                <input type="text" id="tipo_base_custom" class="custom-input" placeholder="Escribe valor custom">
+                <label>Campaña *</label>
+                <select id="campana"></select>
             </div>
-
-            <!-- Oferta (Buscador + Checkboxes Múltiples) -->
-            <div class="full-width">
-                <label>Oferta (Búsqueda + Selección Múltiple)</label>
-                <input type="text" id="buscar_oferta" placeholder="🔍 Busca por nombre: 'apertura', 'uso', 'transa'..." style="margin-bottom: 8px;">
-                <div id="lista_ofertas_dropdown" style="border: 1px solid var(--border-color); border-radius: 6px; max-height: 250px; overflow-y: auto; background: white; padding: 8px;">
-                    <!-- Se generan dinámicamente los checkboxes -->
-                </div>
-            </div>
-
-            <!-- Canal (con opción en blanco) -->
             <div>
-                <label>Canal</label>
-                <select id="canal" onchange="gestionarOpCultura('canal')">
-                    <option value="">--En blanco--</option>
-                    <option value="md">MD - Medios Directos</option>
-                    <option value="ads">ADS - Google Ads</option>
-                    <option value="mp">MP - Meta Ads</option>
-                    <option value="CUSTOM">➕ Custom</option>
-                </select>
-                <input type="text" id="canal_custom" class="custom-input" placeholder="Escribe valor custom">
-            </div>
-
-            <!-- Fecha -->
-            <div>
-                <label>Fecha (ej: 092026)</label>
-                <input type="text" id="fecha" placeholder="092026" value="092026">
-            </div>
-
-            <!-- URL Base -->
-            <div class="full-width">
-                <label>URL Base (opcional)</label>
-                <input type="text" id="url_base" placeholder="https://ejemplo.com/landing">
+                <label>Fecha de inicio *</label>
+                <input type="date" id="fecha">
             </div>
         </div>
 
-        <!-- OFERTAS SELECCIONADAS CON IMPACTOS POR OFERTA -->
-        <div id="ofertas_seleccionadas_container" style="display:none; margin-top: 20px;">
-            <div class="batch-box">
-                <strong>📋 Ofertas Seleccionadas y sus Impactos</strong>
-                <div id="ofertas_matriz" style="margin-top: 12px;">
-                    <!-- Se genera dinámicamente por cada oferta seleccionada -->
-                </div>
-            </div>
+        <div class="preview">
+            <span>Journey Name:</span> <code id="preview_journey">—</code>
         </div>
 
-        <!-- SELECTOR MULTICANAL (para ofertas que no se seleccionen múltiples) -->
-        <div class="batch-box" id="selector_multicanal_general">
-            <strong>📧 Cantidad de Impactos por Medio (General)</strong>
-            <div class="batch-grid">
-                <div class="batch-item">
-                    <label>📧 Email</label>
-                    <input type="number" id="cant_email" min="0" max="10" value="0">
-                </div>
-                <div class="batch-item">
-                    <label>📱 WhatsApp</label>
-                    <input type="number" id="cant_whatsapp" min="0" max="10" value="0">
-                </div>
-                <div class="batch-item">
-                    <label>💬 SMS</label>
-                    <input type="number" id="cant_sms" min="0" max="10" value="0">
-                </div>
-            </div>
-        </div>
+        <div class="step-title"><span>2</span> Las piezas del journey</div>
+        <div class="help">Agrega una pieza por cada sub-contenido (y sub segmento, si aplica). En cada una eliges el producto (o el combo), la acción y cuántos Email, WhatsApp y SMS lleva. Usa "Duplicar" para crear rápido piezas parecidas.</div>
+        <div id="piezas"></div>
+        <button class="secondary-btn" onclick="agregarPieza()">➕ Agregar pieza</button>
 
-        <!-- BOTONES DE ACCIÓN -->
+        <div id="status-generar"></div>
         <button class="primary-btn" onclick="generarLote()">🚀 Generar Lote</button>
 
         <!-- RESULTADO DEL LOTE -->
@@ -460,8 +415,9 @@
                         <tr>
                             <th>Medio</th>
                             <th>Impacto</th>
+                            <th>Sub-contenido</th>
                             <th>Journey Name</th>
-                            <th>Message Name</th>
+                            <th>Content Name</th>
                             <th>UTM Campaign</th>
                             <th>UTM Content</th>
                             <th>URL Final</th>
@@ -470,7 +426,6 @@
                     <tbody id="filas-lote"></tbody>
                 </table>
             </div>
-
             <div id="status-mensaje"></div>
             <button class="primary-btn" id="btn-guardar-lote" onclick="guardarLoteEnBitacora()">💾 Registrar Lote en Google Sheets</button>
         </div>
@@ -479,74 +434,44 @@
     <!-- TAB 2: TAXONOMÍA -->
     <div id="tab-taxonomia" class="tab-content">
         <h3 style="color: var(--banco-blue); margin-top: 0;">📚 Taxonomía de Naming Convention</h3>
-        
+
         <div style="background: #f0fdf4; border: 2px solid var(--banco-green); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
-            <h4 style="color: var(--banco-green); margin-top: 0;">Estructura del Nombre Generado</h4>
-            <p style="font-size: 13px; color: #1a202c; line-height: 1.6;">
-                El sistema genera nombres estandarizados que incluyen información de contexto, producto, canal y oferta. Cada componente tiene un significado específico para auditoría y análisis de campañas digitales.
-            </p>
+            <h4 style="color: #2f855a; margin-top: 0;">Un dato, un solo lugar</h4>
+            <ul style="font-size: 13px; line-height: 1.7; margin: 0; padding-left: 18px;">
+                <li><strong>Campaña</strong> (BREB, VISA, HOP, PAM…): de qué campaña es el journey. Va en el journey.</li>
+                <li><strong>Tipo de base</strong> (PA, PO, VF, ACT, MEJ…): cómo se armó la base. Va en el journey.</li>
+                <li><strong>Sub-contenido</strong> (GEN, BREB, VISATD, PAMNC, ETN, XPAY…): el tema de la pieza dentro del journey. Va en el content.</li>
+                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay): se pega al sub-contenido con guion: <code>breb-nequilovers</code>, <code>visatd-frecuentes</code>.</li>
+                <li><strong>Producto + Acción</strong> (CAD + apertura, ALC + uso, CRD + solicitud…): qué producto promueve la pieza y qué se le pide al cliente. Va en el content.</li>
+                <li>Si un dato no aplica se escribe <code>gen</code>. Solo se usa <code>_</code> entre posiciones; dentro de un combo se usa <code>-</code>.</li>
+                <li>Fecha siempre DDMMAA (día, mes, año; ej. 181126 = 18 de noviembre de 2026). Pruebas: empiezan con <code>test_</code>.</li>
+                <li>UTM: <code>utm_campaign</code> = Journey Name y <code>utm_content</code> = Content Name.</li>
+            </ul>
         </div>
 
-        <div style="margin-bottom: 20px;">
-            <h4 style="color: var(--banco-blue); margin-bottom: 12px;">1️⃣ Journey Name (Nombre del Recorrido)</h4>
-            <div style="background: #f8fafc; border-left: 4px solid var(--banco-blue); padding: 12px; border-radius: 4px; font-family: Courier New; font-size: 12px; margin-bottom: 10px;">
-                <strong>NBE (Especial):</strong> j{number}_{segmento}_{linea}_{campaña}_{canal}_{fecha}<br>
-                <strong>COMBO:</strong> j{number}_{segmento}_{linea}_{campaña}_{canal}_{fecha}<br>
-                <strong>INDIVIDUAL:</strong> j{number}_{segmento}_{linea}_{producto}_{campaña}_{tipobase}_{oferta}_{canal}_{fecha}
-            </div>
-            <p style="font-size: 12px; color: #4a5568; margin: 8px 0;">
-                <strong>Ejemplo NBE Individual:</strong> <code>j1_per_tx_nbe_viv_hipcdc_md_092026</code><br>
-                <strong>Ejemplo NBE Combo:</strong> <code>j1_per_tx_nbe_c_apal_apfics_apcdt_md_092026</code><br>
-                <strong>Ejemplo COMBO:</strong> <code>j1_per_con_tyg_md_082026</code><br>
-                <strong>Ejemplo INDIVIDUAL:</strong> <code>j1_per_con_cad_tyg_vf_breb_md_082026</code>
-            </p>
-        </div>
+        <h4 style="color: var(--banco-blue); margin-bottom: 12px;">1️⃣ Journey Name</h4>
+        <div class="formula">j##_{segmento}_{linea}_{producto principal[-acción]}_{tipobase}_{campaña}_{ddmmaa}</div>
+        <p style="font-size: 12px; color: #4a5568; margin: 4px 0;">La acción del journey es opcional: solo se pega al producto cuando el journey completo pide algo específico, por ejemplo uso de la cuenta: <code>cad-us</code>. Si no aplica, el producto va solo.</p>
+        <p style="font-size: 12px; color: #4a5568; margin: 8px 0 20px;">
+            <code>j5_per_tx_td_act_visa_011226</code> · <code>j8_per_tx_cad-us_act_breb_191126</code> · <code>j7_per_rea_cad_ina_hop_151126</code> · <code>j12_mic_tx_cmb_nbe_gen_180826</code>
+        </p>
 
-        <div style="margin-bottom: 20px;">
-            <h4 style="color: var(--banco-blue); margin-bottom: 12px;">2️⃣ Message Name (Nombre del Mensaje)</h4>
-            <div style="background: #f8fafc; border-left: 4px solid var(--banco-blue); padding: 12px; border-radius: 4px; font-family: Courier New; font-size: 12px; margin-bottom: 10px;">
-                <strong>NBE Individual:</strong> {segmento}_{linea}_{campaña}_{producto}_{oferta}_{medio}_{impacto}<br>
-                <strong>NBE Combo:</strong> {segmento}_{linea}_{campaña}_{combo}_{medio}_{impacto}<br>
-                <strong>COMBO:</strong> {segmento}_{linea}_{campaña}_{combo}_{medio}_{impacto}<br>
-                <strong>INDIVIDUAL:</strong> {segmento}_{linea}_{producto}_{campaña}_{tipoBase}_{oferta}_{medio}_{impacto}
-            </div>
-            <p style="font-size: 12px; color: #4a5568; margin: 8px 0;">
-                <strong>Ejemplo NBE Individual:</strong> <code>per_tx_nbe_viv_hipcdc_email_1</code><br>
-                <strong>Ejemplo NBE Combo:</strong> <code>per_tx_nbe_c_apal_apfics_apcdt_email_1</code><br>
-                <strong>Ejemplo COMBO:</strong> <code>per_con_tyg_c_apal_apfics_apcdt_email_1</code><br>
-                <strong>Ejemplo INDIVIDUAL:</strong> <code>per_con_cad_tyg_vf_breb_email_1</code>
-            </p>
-        </div>
+        <h4 style="color: var(--banco-blue); margin-bottom: 12px;">2️⃣ Content Name</h4>
+        <div class="formula">{segmento}_{identificador}[-{acción}][_{sub segmento}]_{medio}{n}</div>
+        <p style="font-size: 12px; color: #4a5568; margin: 4px 0;"><strong>Identificador:</strong> de qué trata la pieza (producto, campaña, tipo de base o sub-contenido). <strong>Acción:</strong> lo que se pide (us, ap, sol, ac, cdc…); por defecto la del journey. <strong>Segmento:</strong> el mismo del journey (per, pen, mic, pym). <strong>Sub segmento:</strong> solo Bre-B, Visa o XPay. Campaña, línea, tipo de base y fecha no se repiten: ya están en el journey.</p>
+        <p style="font-size: 12px; color: #4a5568; margin: 8px 0 20px;">
+            Preaprobados, solicitud: <code>pa-sol_email1</code><br>
+            Compra de cartera TDC: <code>tdc-cdc_email1</code><br>
+            Premio Amigo, uso: <code>pam-us_whatsapp1</code><br>
+            Primas Seguros: <code>seg-prim_email1</code><br>
+            Bre-B Nequi Lovers: <code>general_nequilovers_email1</code>
+        </p>
 
-        <div style="margin-bottom: 20px;">
-            <h4 style="color: var(--banco-blue); margin-bottom: 12px;">3️⃣ UTM Campaign (Campaña para Analytics)</h4>
-            <div style="background: #f8fafc; border-left: 4px solid var(--banco-blue); padding: 12px; border-radius: 4px; font-family: Courier New; font-size: 12px; margin-bottom: 10px;">
-                <strong>NBE (Especial):</strong> {segmento}_{linea}_{campaña}_{canal}<br>
-                <strong>COMBO:</strong> {segmento}_{linea}_{campaña}_{canal}<br>
-                <strong>INDIVIDUAL:</strong> {segmento}_{linea}_{producto}_{campaña}_{tipobase}_{oferta}_{canal}
-            </div>
-            <p style="font-size: 12px; color: #4a5568; margin: 8px 0;">
-                <strong>Ejemplo NBE:</strong> <code>per_tx_nbe_md</code><br>
-                <strong>Ejemplo COMBO:</strong> <code>per_con_tyg_md</code><br>
-                <strong>Ejemplo INDIVIDUAL:</strong> <code>per_con_cad_tyg_vf_breb_md</code>
-            </p>
-        </div>
+        <h4 style="color: var(--banco-blue); margin-bottom: 12px;">3️⃣ Combos</h4>
+        <p style="font-size: 12px; color: #4a5568; margin: 0 0 20px;">Si el producto es <strong>CMB - Combo</strong>, el content sigue la regla general: empieza por la campaña (ej. <code>mic_nbe_email1</code>); solo si la campaña es GEN empieza por <code>cmb</code>. Se marcan los productos del combo solo para armar un enlace por producto (cada uno con su UTM)</p>
 
-        <div style="margin-bottom: 20px;">
-            <h4 style="color: var(--banco-blue); margin-bottom: 12px;">4️⃣ UTM Content (Contenido para Analytics)</h4>
-            <div style="background: #f8fafc; border-left: 4px solid var(--banco-blue); padding: 12px; border-radius: 4px; font-family: Courier New; font-size: 12px; margin-bottom: 10px;">
-                <strong>NBE Individual:</strong> {segmento}_{linea}_{campaña}_{producto}_{oferta}_{medio}_{impacto}<br>
-                <strong>NBE Combo:</strong> {segmento}_{linea}_{campaña}_{combo}_{medio}_{impacto}<br>
-                <strong>COMBO:</strong> {segmento}_{linea}_{campaña}_{combo}_{medio}_{impacto}<br>
-                <strong>INDIVIDUAL:</strong> {segmento}_{linea}_{producto}_{campaña}_{oferta}_{medio}_{impacto}
-            </div>
-            <p style="font-size: 12px; color: #4a5568; margin: 8px 0;">
-                <strong>Ejemplo NBE Individual:</strong> <code>per_tx_nbe_viv_hipcdc_email_1</code><br>
-                <strong>Ejemplo NBE Combo:</strong> <code>per_tx_nbe_c_apal_apfics_apcdt_email_1</code><br>
-                <strong>Ejemplo COMBO:</strong> <code>per_con_tyg_c_apal_apfics_apcdt_email_1</code><br>
-                <strong>Ejemplo INDIVIDUAL:</strong> <code>per_con_cad_tyg_breb_email_1</code>
-            </p>
-        </div>
+        <h4 style="color: var(--banco-blue); margin-bottom: 12px;">4️⃣ Códigos</h4>
+        <div id="tabla_codigos" class="codes-grid"></div>
     </div>
 
     <!-- TAB 3: HISTORIAL -->
@@ -565,11 +490,7 @@
                     </tr>
                 </thead>
                 <tbody id="historial-filas">
-                    <tr>
-                        <td colspan="6" style="text-align: center; color: #a0aec0; padding: 20px;">
-                            Cargando registros...
-                        </td>
-                    </tr>
+                    <tr><td colspan="6" style="text-align: center; color: #a0aec0; padding: 20px;">Cargando registros...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -577,154 +498,183 @@
 </div>
 
 <script>
-    // ⭐ URL de Apps Script
+    // ⭐ URL de Apps Script (sin cambios)
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaQyYOgQkYoNPVusG7YdFGnET6VTZK0aegEmEt8nBBhQY6YjIRqABzsRU8ccfh99E_jw/exec";
 
+    // ================= CATÁLOGOS (una sola fuente de verdad) =================
+    const CATALOGO = {
+        tribu: [
+            // Por detrás: per y pen son Personas; prd, mic, pym y emp son Productiva (eso lo arma Power BI)
+            ['per', 'PER - Personas'], ['pen', 'PEN - Pensionados'],
+            ['mic', 'MIC - Microempresarios'], ['pym', 'PYM - PyME']
+        ],
+        linea: [
+            ['con', 'CON - Conservación'], ['rea', 'REA - Reactivación'],
+            ['prof', 'PROF - Profundización'], ['fid', 'FID - Fidelización'], ['onb', 'ONB - Onboarding'],
+            ['cmi', 'CMI - CMI'], ['otr', 'OTR - Otras campañas'], ['tx', 'TX - Transaccionalidad']
+        ],
+        producto: [
+            ['cad', 'CAD - Cuentamiga'], ['alc', 'ALC - Alcancía'], ['tdc', 'TDC - Tarjeta de crédito'],
+            ['td', 'TD - Tarjeta débito'], ['crd', 'CRD - Crédito libre inversión'], ['viv', 'VIV - Vivienda'],
+            ['lbr', 'LBR - Libranza'], ['mic', 'MIC - Microcrédito'], ['rem', 'REM - Remesas'],
+            ['fics', 'FICS - FICS'], ['cdt', 'CDT - CDT'], ['seg', 'SEG - Seguros'],
+            ['cmb', 'CMB - Combo (varios productos)']
+        ],
+        campana: [
+            ['gen', 'GEN - General'], ['onb', 'ONB - Onboarding'], ['bau', 'BAU'],
+            ['breb', 'BREB - Bre-B'], ['visa', 'VISA - Visa'], ['tyg', 'TYG - Transa y gana'],
+            ['pam', 'PAM - Premio amigo'], ['pamnc', 'PAMNC - Premio Amigo no cumple'], ['mcd', 'MCD - Mastercard'], ['nbe', 'NBE - Siguiente mejor experiencia'],
+            ['etn', 'ETN - Equipemos tu negocio'], ['mpa', 'MPA - Mi Pago Amigo'], ['nga', 'NGA - Negocio Amigo'],
+            ['alc', 'ALC - Apertura Alcancía'], ['siigo', 'SIIGO - SIIGO'], ['hop', 'HOP - Hola perdido'],
+            ['xpay', 'XPAY - XPay'], ['col', 'COL - Colmena'], ['simp', 'SIMP - Simplifica'],
+            ['tsn', 'TSN - Traiga su nómina'], ['tsp', 'TSP - Traiga su pensión'], ['prim', 'PRIM - Primas (Seguros o CDT, según el producto)'], ['bf', 'BF - Bienestar Financiero'],
+            ['ctg', 'CTG - Contingencia'], ['cmipy', 'CMIPY - CMI PYMES'], ['cmipe', 'CMIPE - CMI Pensionados']
+        ],
+        tipo_base: [
+            ['gen', 'GEN - General'], ['pa', 'PA - Preaprobados'], ['po', 'PO - Preoferta'], ['vf', 'VF - Venta en frío'],
+            ['part', 'PART - Preaprobados retanqueo'], ['pocdc', 'POCDC - Preoferta compra de cartera'],
+            ['cdc', 'CDC - Compra de cartera'], ['ces', 'CES - Cesión hipotecaria'], ['hip', 'HIP - Hipotecario'],
+            ['mej', 'MEJ - Mejoramiento de vivienda'],
+            ['ren', 'REN - Renovación'], ['ven', 'VEN - Vencimiento'], ['rei', 'REI - Reinversión'],
+            ['act', 'ACT - Activos'], ['ina', 'INA - Inactivos'], ['ofi', 'OFI - Oficinas']
+        ],
+        // Sub-contenido: tema de la pieza
+        subcontenido: [
+            ['gen', 'GEN - General'], ['breb', 'BREB - Bre-B'], ['visatd', 'VISATD - Visa Débito'], ['visatdc', 'VISATDC - Visa TDC'],
+            ['pam', 'PAM - Premio Amigo'], ['pamnc', 'PAMNC - Premio Amigo no cumple'], ['etn', 'ETN - Equipemos tu negocio'],
+            ['tyg', 'TYG - Transa y gana'], ['xpay', 'XPAY - XPay'],
+            ['primcdt', 'PRIMCDT - Primas CDT'], ['primseg', 'PRIMSEG - Primas Seguro'], ['nga', 'NGA - Negocio Amigo'], ['mej', 'MEJ - Mejoramiento de vivienda']
+        ],
+        // Segmentos: división dentro del sub-contenido (se pegan con guion: breb-nql)
+        segmentos: {
+            breb: [['nuevos', 'NUEVOS - Los Nuevos'], ['perdidos', 'PERDIDOS - Los Perdidos'], ['sinllave', 'SINLLAVE - Los Sin Llave'],
+                   ['nequilovers', 'NEQUILOVERS - Nequi Lovers'], ['tradicionales', 'TRADICIONALES - Tradicionales']],
+            visa: [['inactivos', 'INACTIVOS - Inactivos'], ['aprendices', 'APRENDICES - Aprendices'], ['frecuentes', 'FRECUENTES - Frecuentes']],
+            xpay: [['and', 'AND - Android'], ['ios', 'IOS - iOS']]
+        },
+        accion: [
+            ['gen', 'GEN - General / informativo'], ['ap', 'AP - Apertura'], ['us', 'US - Uso'],
+            ['ac', 'AC - Activación'], ['sol', 'SOL - Solicitud / colocación'],
+            ['cdc', 'CDC - Compra de cartera'], ['ben', 'BEN - Beneficios'], ['gan', 'GAN - Ganadores'], ['ref', 'REF - Referidos']
+        ]
+    };
+
+    // URL sugerida según producto + acción (se puede cambiar en cada pieza)
+    const APP = 'https://bit.ly/BCS_App';
+    function urlSugerida(producto, accion) {
+        if (producto === 'alc') return APP;
+        if (producto === 'cad') return accion === 'ap' ? 'https://digital.bancocajasocial.com/cuentamiga' : APP;
+        if (producto === 'crd') return 'https://digital.bancocajasocial.com/credito';
+        if (producto === 'mic') return 'https://digital.bancocajasocial.com/microcredito';
+        if (producto === 'tdc') return 'https://www.bancocajasocial.com/canales/ubiquenos/';
+        if (producto === 'seg') return 'https://www.bancocajasocial.com/seguros/';
+        return '';
+    }
+
+    // Acción por defecto de cada producto dentro de un combo
+    const accionDefecto = { crd: 'sol', mic: 'sol', lbr: 'sol', viv: 'sol', tdc: 'sol', cad: 'ap', alc: 'ap', fics: 'ap', cdt: 'ap', seg: 'ap', td: 'ac', rem: 'us' };
+
+    // De qué grupo de segmentos depende cada sub-contenido o campaña
+    const grupoSegmentos = { breb: 'breb', visatd: 'visa', visatdc: 'visa', visa: 'visa', xpay: 'xpay' };
+
+    // Tipos de base exclusivos de algunos productos
+    // Tipos de base permitidos por producto (GEN siempre está disponible)
+    const BASES_PRODUCTO = {
+        cad: ['vf', 'act', 'ina'],
+        alc: ['act', 'ina'],
+        tdc: ['pa', 'vf', 'cdc', 'act', 'ina'],
+        td: ['act', 'ina'],
+        crd: ['pa', 'vf'],
+        rem: ['vf', 'act', 'ina'],
+        fics: ['vf', 'act', 'ina'],
+        seg: ['vf', 'act', 'ina'],
+        viv: ['ces', 'hip', 'mej'],
+        cdt: ['ren', 'ven', 'rei']
+    };
+    // Productos sin regla propia (LBR, MIC, Combo): bases generales
+    const BASES_OTROS = ['pa', 'po', 'vf', 'part', 'pocdc', 'cdc', 'act', 'ina'];
+
+    function tiposBasePara(prod, campana) {
+        // GEN y OFI (Oficinas) aplican para todos los productos
+        const permitidos = ['gen', ...(BASES_PRODUCTO[prod] || BASES_OTROS), 'ofi'];
+        return CATALOGO.tipo_base.filter(([c]) => permitidos.includes(c));
+    }
+
+    function actualizarTiposBase() {
+        const sel = document.getElementById('tipo_base');
+        const actual = sel.value;
+        const lista = tiposBasePara(valor('producto'), valor('campana'));
+        sel.innerHTML = opcionesHTML(lista, lista.some(([c]) => c === actual) ? actual : 'gen');
+    }
+
+    let comboJourney = [];  // [{producto, accion}]
+    let piezas = [];
+    let contadorPiezas = 0;
     let loteActualCalculado = [];
-    let ofertasSeleccionadas = {};
 
-    // MAPEO DE COMBOS A PRODUCTOS COMPONENTES
-    const comboAProductos = {
-        'c_apal_apfics_apcdt': ['apal', 'apfics', 'apcdt'],
-        'c_apal_apfics_crd': ['apal', 'apfics', 'crd'],
-        'c_apal_apfics_prd': ['apal', 'apfics', 'prd'],
-        'c_apal_crd': ['apal', 'crd'],
-        'c_apal_prd': ['apal', 'prd'],
-        'c_apcu_crd': ['apcu', 'crd'],
-        'c_apcu_hip': ['apcu', 'hip'],
-        'c_apcu_prd': ['apcu', 'prd'],
-        'c_apfics_apcdt_crd': ['apfics', 'apcdt', 'crd'],
-        'c_apfics_apcdt_prd': ['apfics', 'apcdt', 'prd'],
-        'c_apfics_crd': ['apfics', 'crd'],
-        'c_apfics_prd': ['apfics', 'prd'],
-        'c_apnom_crd': ['apnom', 'crd'],
-        'c_apnom_uscu_crd': ['apnom', 'uscu', 'crd'],
-        'c_usal_crd': ['usal', 'crd'],
-        'c_usal_prd': ['usal', 'prd'],
-        'c_uscu_crd': ['uscu', 'crd'],
-        'c_uscu_prd': ['uscu', 'prd'],
-        'c_uscu_seg_prd': ['uscu', 'seg', 'prd'],
-        'c_uscu_tdc': ['uscu', 'tdc']
-    };
+    // ================= UTILIDADES =================
+    const etiqueta = (lista, code) => (lista.find(([c]) => c === code) || [code, code])[1];
 
-    // MAPEO DE OFERTAS/PRODUCTOS A URLs PREDETERMINADAS
-    const ofertasAUrls = {
-        'apal': 'https://bit.ly/BCS_App',
-        'usal': 'https://bit.ly/BCS_App',
-        'crd': 'https://digital.bancocajasocial.com/credito',
-        'uscu': 'https://bit.ly/BCS_App',
-        'prd': 'https://digital.bancocajasocial.com/microcredito',
-        'trno': 'https://digital.bancocajasocial.com/cuentamiga',
-        'apcu': 'https://digital.bancocajasocial.com/cuentamiga',
-        'tdc': 'https://www.bancocajasocial.com/canales/ubiquenos/',
-        'seg': 'https://www.bancocajasocial.com/seguros/'
-    };
-
-    // ARRAY DE TODAS LAS OFERTAS
-    const todasLasOfertas = [
-        { code: 'breb', label: 'BREB - Bienvenida' },
-        { code: 'usal', label: 'USAL - Uso alcancia' },
-        { code: 'us', label: 'US - Uso' },
-        { code: 'gan', label: 'GAN - Ganadores' },
-        { code: 'ref', label: 'REF - Referidos' },
-        { code: 'mejviv', label: 'MEJVIV - Mejoramiento Vivienda' },
-        { code: 'seg', label: 'SEG - Seguros' },
-        { code: 'ben', label: 'BEN - Beneficios' },
-        { code: 'apal', label: 'APAL - Apertura Alcancia' },
-        { code: 'apfics', label: 'APFICS - Apertura FICS' },
-        { code: 'tyg', label: 'TYG - Transa y gana' },
-        { code: 'pam', label: 'PAM - Premio Amigo' },
-        { code: 'mcd', label: 'MCD - Mastercard' },
-        { code: 'nbe', label: 'NBE - Siguiente mejor experiencia' },
-        { code: 'etn', label: 'ETN - Equipemos tu negocio' },
-        { code: 'mpa', label: 'MPA - Mi pago amigo' },
-        { code: 'na', label: 'NA - Negocio amigo' },
-        { code: 'col', label: 'COL - Colmena' },
-        { code: 'siigo', label: 'SIIGO - SIIGO' },
-        { code: 'simp', label: 'SIMP - Simplifica' },
-        { code: 'apcu', label: 'APCU - Apertura cuenta' },
-        { code: 'apcdt', label: 'APCDT - Apertura CDT' },
-        { code: 'apsg', label: 'APSG - Apertura seguro' },
-        { code: 'uscu', label: 'USCU - Uso cuenta' },
-        { code: 'usfi', label: 'USFI - Uso fiduciaria' },
-        { code: 'crd', label: 'CRD - Crédito libre inversión' },
-        { code: 'tdc', label: 'TDC - Tarjeta de crédito' },
-        { code: 'prd', label: 'PRD - Microcrédito' },
-        { code: 'lib', label: 'LIB - Libranza' },
-        { code: 'cdc', label: 'CDC - Compra cartera TDC' },
-        { code: 'trno', label: 'TRNO - Traiga su nómina' },
-        { code: 'trpe', label: 'TRPE - Traiga su pensión' },
-        { code: 'hip', label: 'HIP - Crédito Hipotecario' },
-        { code: 'hipcdc', label: 'HIPCDC - Crédito Hipotecario Cesión de Cartera' },
-        { code: 'bf', label: 'BF - Bienestar Financiero' },
-        { code: 'actd', label: 'ACTD - Activación tarjeta débito' },
-        { code: 'hopetn', label: 'HOPETN - Hola perdido equipemos' },
-        { code: 'hoppam', label: 'HOPPAM - Hola perdido premio amigo' },
-        { code: 'xpayand', label: 'XPAYAND - XPay oferta Android' },
-        { code: 'xpayios', label: 'XPAYIOS - XPay oferta iOS' },
-        { code: 'c_apal_apfics_apcdt', label: 'C_APAL_APFICS_APCDT - Combo Alcancia + FICS + CDT' },
-        { code: 'c_apal_apfics_crd', label: 'C_APAL_APFICS_CRD - Combo Alcancia + FICS + Crédito' },
-        { code: 'c_apal_apfics_prd', label: 'C_APAL_APFICS_PRD - Combo Alcancia + FICS + Microcrédito' },
-        { code: 'c_apal_crd', label: 'C_APAL_CRD - Combo Alcancia + Crédito' },
-        { code: 'c_apal_prd', label: 'C_APAL_PRD - Combo Alcancia + Microcrédito' },
-        { code: 'c_apcu_crd', label: 'C_APCU_CRD - Combo Apertura Cuenta + Crédito' },
-        { code: 'c_apcu_hip', label: 'C_APCU_HIP - Combo Apertura Cuenta + Crédito Hipotecario' },
-        { code: 'c_apcu_prd', label: 'C_APCU_PRD - Combo Apertura Cuenta + Microcrédito' },
-        { code: 'c_apfics_apcdt_crd', label: 'C_APFICS_APCDT_CRD - Combo FICS + CDT + Crédito' },
-        { code: 'c_apfics_apcdt_prd', label: 'C_APFICS_APCDT_PRD - Combo FICS + CDT + Microcrédito' },
-        { code: 'c_apfics_crd', label: 'C_APFICS_CRD - Combo FICS + Crédito' },
-        { code: 'c_apfics_prd', label: 'C_APFICS_PRD - Combo FICS + Microcrédito' },
-        { code: 'c_apnom_crd', label: 'C_APNOM_CRD - Combo Apertura Nómina + Crédito' },
-        { code: 'c_apnom_uscu_crd', label: 'C_APNOM_USCU_CRD - Combo Apertura Nómina + Uso Cuenta + Crédito' },
-        { code: 'c_usal_crd', label: 'C_USAL_CRD - Combo Uso Alcancia + Crédito' },
-        { code: 'c_usal_prd', label: 'C_USAL_PRD - Combo Uso Alcancia + Microcrédito' },
-        { code: 'c_uscu_crd', label: 'C_USCU_CRD - Combo Uso Cuenta + Crédito' },
-        { code: 'c_uscu_prd', label: 'C_USCU_PRD - Combo Uso Cuenta + Microcrédito' },
-        { code: 'c_uscu_seg_prd', label: 'C_USCU_SEG_PRD - Combo Uso Cuenta + Seguros + Microcrédito' },
-        { code: 'c_uscu_tdc', label: 'C_USCU_TDC - Combo Uso Cuenta + Tarjeta de Crédito' }
-    ];
-
-    const tiposBaseSignificados = {
-        'vf': 'Venta en Frío',
-        'pa': 'Preaprobados',
-        'po': 'Preoferta',
-        'pocdc': 'Preoferta compra de cartera',
-        'part': 'Preaprobados retanqueo',
-        'hip': 'Hipotecario',
-        'ces': 'Cesión Hipotecaria',
-        'ren': 'Renovación',
-        'ven': 'Vencimiento',
-        'rei': 'Reinversión',
-        'cdc': 'Compra de cartera',
-        'ina': 'Inactivos',
-        'act': 'Activos'
-    };
-
-    // Detecta enlaces acortados con Bitly (bit.ly o bitly.com) para no agregarles UTM
-    function esUrlBitly(url) {
-        return /(^|\/\/|\.)(bit\.ly|bitly\.com)(\/|$)/i.test(url.trim());
+    function opcionesHTML(lista, actual, vacio) {
+        let h = vacio ? `<option value="">${vacio}</option>` : '';
+        return h + lista.map(([c, l]) => `<option value="${c}" ${c === actual ? 'selected' : ''}>${l}</option>`).join('');
     }
 
-    function limpiarUnderscores(texto) {
-        return texto.replace(/_+/g, '_').replace(/^_|_$/g, '');
+    function opcionesAgrupadas(grupos, actual) {
+        return Object.entries(grupos).map(([g, lista]) =>
+            `<optgroup label="${g}">${lista.map(([c, l]) => `<option value="${c}" ${c === actual ? 'selected' : ''}>${l}</option>`).join('')}</optgroup>`
+        ).join('');
     }
 
-    function actualizarOpcionesTipoBase() {
-        const tipoBaseSelect = document.getElementById('tipo_base');
-        tipoBaseSelect.innerHTML = '<option value="">--Sin tipo--</option>';
-        const todosLosTipos = ['VF', 'PA', 'PO', 'POCDC', 'PART', 'HIP', 'CES', 'REN', 'VEN', 'REI', 'CDC', 'INA', 'ACT'];
-        todosLosTipos.forEach(tipo => {
-            const option = document.createElement('option');
-            const tipoLower = tipo.toLowerCase();
-            option.value = tipoLower;
-            const significado = tiposBaseSignificados[tipoLower];
-            option.textContent = significado ? `${tipo} - ${significado}` : tipo;
-            tipoBaseSelect.appendChild(option);
-        });
-        const option = document.createElement('option');
-        option.value = 'CUSTOM';
-        option.textContent = '➕ Custom';
-        tipoBaseSelect.appendChild(option);
+    function llenarSelect(id, opciones, vacio) {
+        document.getElementById(id).innerHTML = opcionesHTML(opciones, '', vacio);
+    }
+
+    function valor(id) { return (document.getElementById(id).value || '').trim().toLowerCase(); }
+
+    // Fecha de inicio en formato DDMMAA (ej. 18/11/2026 → 181126)
+    function fechaAAMMDD() {
+        const v = document.getElementById('fecha').value;
+        if (!v) return '';
+        const [y, m, d] = v.split('-');
+        return d + m + y.slice(2);
+    }
+
+    function numeroJourney() {
+        const n = parseInt(document.getElementById('journey_num').value, 10);
+        return n > 0 ? 'j' + n : '';
+    }
+
+    function esUrlBitly(url) { return /(^|\/\/|\.)(bit\.ly|bitly\.com)(\/|$)/i.test(url.trim()); }
+
+    function mensaje(id, texto, tipo) {
+        const el = document.getElementById(id);
+        el.textContent = texto;
+        el.className = texto ? 'status-alert ' + tipo : '';
+    }
+
+    // Producto del journey con su acción pegada, solo si se eligió una (ej. cad-us)
+    function productoJourney() {
+        const prod = valor('producto');
+        const acc = valor('accion_journey');
+        return prod && acc && prod !== 'cmb' ? `${prod}-${acc}` : prod;
+    }
+
+    function actualizarAccionJourney() {
+        const esCombo = valor('producto') === 'cmb';
+        document.getElementById('accion_journey_box').style.display = esCombo ? 'none' : 'block';
+        if (esCombo) document.getElementById('accion_journey').value = '';
+    }
+
+    function journeyName() {
+        const partes = [numeroJourney(), valor('tribu'), valor('linea'), productoJourney(),
+                        valor('tipo_base') || 'gen', valor('campana'), fechaAAMMDD()];
+        return partes.every(p => p) ? partes.join('_') : '';
+    }
+
+    function actualizarPreview() {
+        document.getElementById('preview_journey').textContent = journeyName() || 'Completa los campos con *';
+        piezas.forEach(p => pintarPreviewPieza(p.id));
     }
 
     function cambiarTab(event, tabId) {
@@ -736,246 +686,301 @@
         if (tabId === 'tab-config') cargarHistorialVisual();
     }
 
-    function obtenerValorCampo(id) {
-        const select = document.getElementById(id);
-        if (!select) return '';
-        if (select.value === 'CUSTOM') {
-            const customVal = document.getElementById(id + '_custom').value.trim().toLowerCase();
-            return customVal || '';
-        }
-        return select.value.toLowerCase();
-    }
-
-    function gestionarOpCultura(fieldId) {
+    function gestionarOtro(fieldId) {
         const select = document.getElementById(fieldId);
         const customInput = document.getElementById(fieldId + '_custom');
-        if (select && customInput) {
-            if (select.value === 'CUSTOM') {
-                customInput.style.display = 'block';
-                customInput.focus();
-            } else {
-                customInput.style.display = 'none';
-            }
-        }
+        customInput.style.display = select.value === 'CUSTOM' ? 'block' : 'none';
+        if (select.value === 'CUSTOM') customInput.focus();
     }
 
+    // ================= COMBOS =================
+    // dueño: 'journey' o id de pieza
+    function comboDe(duenio) { return duenio === 'journey' ? comboJourney : pieza(duenio).combo; }
+
+    function comboHTML(duenio) {
+        const combo = comboDe(duenio);
+        const filas = CATALOGO.producto.filter(([c]) => c !== 'cmb').map(([code, label]) => {
+            const item = combo.find(x => x.producto === code);
+            return `<div class="combo-item ${item ? 'on' : ''}">
+                <label><input type="checkbox" ${item ? 'checked' : ''} onchange="toggleCombo('${duenio}', '${code}', this.checked)"> ${label}</label>
+                ${item ? `<select onchange="accionCombo('${duenio}', '${code}', this.value)">${opcionesHTML(CATALOGO.accion.filter(([c]) => c !== 'gen'), item.accion)}</select>` : ''}
+            </div>`;
+        }).join('');
+        const codigo = combo.length ? combo.map(c => c.accion + c.producto).join('-') : '—';
+        return `<div class="combo-box"><strong>🔀 ¿Qué productos lleva el combo? (mínimo 2) y qué acción pide cada uno</strong>
+            <div class="combo-grid">${filas}</div>
+            <div class="pieza-prev">Código del combo: <code>${codigo}</code></div></div>`;
+    }
+
+    function toggleCombo(duenio, code, on) {
+        duenio = duenio === 'journey' ? 'journey' : parseInt(duenio);
+        const combo = comboDe(duenio);
+        const i = combo.findIndex(x => x.producto === code);
+        if (on && i < 0) combo.push({ producto: code, accion: accionDefecto[code] || 'ap' });
+        if (!on && i >= 0) combo.splice(i, 1);
+        if (duenio === 'journey') pintarComboJourney();
+        pintarPiezas();
+    }
+
+    function accionCombo(duenio, code, v) {
+        duenio = duenio === 'journey' ? 'journey' : parseInt(duenio);
+        comboDe(duenio).find(x => x.producto === code).accion = v;
+        if (duenio === 'journey') pintarComboJourney();
+        pintarPiezas();
+    }
+
+    function pintarComboJourney() {
+        const box = document.getElementById('combo_journey_box');
+        if (valor('producto') === 'cmb') { box.style.display = 'block'; box.innerHTML = comboHTML('journey'); }
+        else { box.style.display = 'none'; box.innerHTML = ''; }
+    }
+
+    // ================= PIEZAS =================
+    function agregarPieza() {
+        const id = ++contadorPiezas;
+        piezas.push({
+            id, ident: '', tribu: 'journey', segmento: '', accion: '',
+            combo: [], email: 0, whatsapp: 0, sms: 0, url: '', urls: {}
+        });
+        pintarPiezas();
+    }
+
+    function duplicarPieza(id) {
+        const copia = JSON.parse(JSON.stringify(pieza(id)));
+        copia.id = ++contadorPiezas;
+        piezas.splice(piezas.findIndex(p => p.id === id) + 1, 0, copia);
+        pintarPiezas();
+    }
+
+    function quitarPieza(id) {
+        piezas = piezas.filter(p => p.id !== id);
+        pintarPiezas();
+    }
+
+    function pieza(id) { return piezas.find(p => p.id === id); }
+
+    function setPieza(id, campo, v) {
+        const p = pieza(id);
+        p[campo] = ['email', 'whatsapp', 'sms'].includes(campo) ? (parseInt(v) || 0) : v;
+        if (campo === 'ident') p.segmento = '';
+        if (['ident', 'accion', 'tribu'].includes(campo)) pintarPiezas(); else pintarPreviewPieza(id);
+    }
+
+    function setUrlCombo(id, producto, v) { pieza(id).urls[producto] = v.trim(); }
+
+    // El content empieza con la tribu (per_pa-sol_email1, mic_crd-sol_email1). 'journey' toma la del journey
+    const TRIBUS_PRD = ['prd', 'mic', 'pym', 'emp'], TRIBUS_PER = ['per', 'pen'];
+    const esTribuPrd = () => TRIBUS_PRD.includes(valor('tribu'));
+    // Tribus que se pueden elegir en la pieza: las de la misma tribu del journey (Personas o Productiva)
+    const tribusPieza = () => esTribuPrd() ? TRIBUS_PRD : TRIBUS_PER;
+    // El segmento del content es siempre el que se eligió en el journey
+    function tribuPieza(p) {
+        return valor('tribu') || '';
+    }
+    function segmentosDisponibles(p) {
+        const id = identPieza(p);
+        return segmentosPara(id === 'general' ? 'gen' : id, campanaPieza(p));
+    }
+
+    // Identificador del mensaje: producto, campaña, base o sub-contenido. Por defecto, el producto del journey
+    // Identificador por defecto: la campaña del journey (ej. breb, visa); si la campaña es GEN, el producto
+    const identDefecto = () => { const c = valor('campana'); return (c && c !== 'gen') ? c : valor('producto'); };
+    function identPieza(p) { return p.ident || identDefecto(); }
+    const esProducto = (c) => CATALOGO.producto.some(([x]) => x === c);
+    // Producto de la pieza (para enlaces y combos): el identificador si es producto; si no, el del journey
+    function productoPieza(p) { const id = identPieza(p); return esProducto(id) ? id : valor('producto'); }
+    // Acción del content: la de la pieza, la del journey, o ninguna
+    function accionContent(p) { return p.accion === 'none' ? '' : (p.accion || valor('accion_journey') || ''); }
+    // Lista de identificadores agrupada (sin repetir códigos)
+    function identificadores() {
+        const vistos = new Set(), grupos = {};
+        const agregar = (g, lista) => { grupos[g] = lista.filter(([c]) => c !== 'gen' && !vistos.has(c) && vistos.add(c)); };
+        agregar('Productos', CATALOGO.producto);
+        agregar('Campañas', CATALOGO.campana);
+        agregar('Sub-contenidos', [['general', 'GENERAL - General (Bre-B por segmento)'], ...CATALOGO.subcontenido]);
+        agregar('Tipos de base', CATALOGO.tipo_base);
+        return grupos;
+    }
+    // Campaña: la del journey
+    function campanaPieza(p) { return valor('campana'); }
+    // Segmentos: los del sub-contenido; si no tiene, los de la campaña del mensaje
+    function segmentosPara(sub, campana) {
+        // Los del identificador (Bre-B, Visa, XPay); si no tiene, los de la campaña del journey (BREB o VISA), sea cual sea el identificador
+        const g = grupoSegmentos[sub] || grupoSegmentos[campana] || null;
+        return g ? CATALOGO.segmentos[g] : [];
+    }
+    // Acción de la pieza: la suya, o la del journey, o GEN
+    function accionPieza(p) { return valor('accion_journey') || 'gen'; }
+
+    // Combo efectivo de la pieza: el suyo si eligió CMB, o el del journey si hereda
+    function comboPieza(p) { return (p.ident === 'cmb' && valor('producto') !== 'cmb') ? p.combo : comboJourney; }
+    function codigoCombo(p) { return comboPieza(p).map(c => c.accion + c.producto).join('-'); }
+    // Content: [tribu_]identificador[-acción][_segmento]_medioN  (ej. pa-sol_email1, general_nuevos_email1, mic_crd-sol_email1)
+    function subSlot(p) {
+        const id = identPieza(p), acc = accionContent(p);
+        const bloque = acc ? `${id}-${acc}` : id;
+        // Solo usa el segmento si sigue disponible (ej. 'micro' desaparece si la tribu deja de ser Productiva)
+        const seg = p.segmento && segmentosDisponibles(p).some(([c]) => c === p.segmento) ? p.segmento : '';
+        const t = tribuPieza(p);
+        return [t, bloque, seg].filter(Boolean).join('_');
+    }
+
+    function contentBase(p) {
+        return identPieza(p) ? subSlot(p) : '';
+    }
+
+    function pintarPreviewPieza(id) {
+        const p = pieza(id);
+        const el = document.getElementById('prev_' + id);
+        if (!el) return;
+        const base = contentBase(p);
+        const medio = p.email ? 'email' : p.whatsapp ? 'whatsapp' : p.sms ? 'sms' : 'email';
+        el.textContent = base ? `${base}_${medio}1` : 'Elige el producto principal del journey';
+    }
+
+    function pintarPiezas() {
+        const cont = document.getElementById('piezas');
+        cont.innerHTML = '';
+        piezas.forEach((p, i) => {
+            const prod = productoPieza(p);
+            const esCombo = prod === 'cmb';
+            const segs = segmentosDisponibles(p);
+            const div = document.createElement('div');
+            div.className = 'pieza';
+            let htmlCombo = '';
+            if (esCombo && p.ident === 'cmb' && valor('producto') !== 'cmb') htmlCombo = comboHTML(p.id);
+            else if (esCombo) htmlCombo = `<div class="help">Usa los productos del combo del journey para los enlaces: <code>${codigoCombo(p) || '—'}</code></div>`;
+            let htmlUrls;
+            if (esCombo) {
+                htmlUrls = `<div><label>URL por producto del combo (opcional)</label>` +
+                    comboPieza(p).map(c => `<div class="url-row"><span>${c.producto.toUpperCase()}</span>
+                        <input type="text" value="${p.urls[c.producto] || ''}" placeholder="${urlSugerida(c.producto, c.accion) || 'https://...'}" oninput="setUrlCombo(${p.id}, '${c.producto}', this.value)"></div>`).join('') + `</div>`;
+            } else {
+                htmlUrls = `<div><label>URL de la pieza (opcional)</label>
+                    <input type="text" value="${p.url}" placeholder="${urlSugerida(prod, accionContent(p)) || 'https://...'}" oninput="setPieza(${p.id}, 'url', this.value.trim())"></div>`;
+            }
+            div.innerHTML = `
+                <div class="pieza-head">
+                    <strong>Pieza ${i + 1}</strong>
+                    <div><button class="mini-btn" onclick="duplicarPieza(${p.id})">⧉ Duplicar</button>
+                    <button class="remove-btn" onclick="quitarPieza(${p.id})">✕ Quitar</button></div>
+                </div>
+                <div class="pieza-grid">
+                    <div><label>Identificador del mensaje</label>
+                        <select onchange="setPieza(${p.id}, 'ident', this.value)"><option value="">Igual al journey (${identDefecto() || '—'})</option>${opcionesAgrupadas(identificadores(), p.ident)}</select></div>
+                    <div><label>Acción</label>
+                        <select onchange="setPieza(${p.id}, 'accion', this.value)"><option value="">Igual al journey</option><option value="none" ${p.accion === 'none' ? 'selected' : ''}>Sin acción</option>${opcionesHTML(CATALOGO.accion.filter(([c]) => c !== 'gen'), p.accion)}</select></div>
+                    ${segs.length ? `<div><label>Sub segmento</label>
+                        <select onchange="setPieza(${p.id}, 'segmento', this.value)">${opcionesHTML(segs, p.segmento, 'Todos (sin sub segmento)')}</select></div>` : ''}
+                </div>
+                ${htmlCombo}
+                <div class="pieza-grid medios">
+                    <div class="batch-item"><label>📧 Email</label><input type="number" min="0" max="10" value="${p.email}" oninput="setPieza(${p.id}, 'email', this.value)"></div>
+                    <div class="batch-item"><label>📱 WhatsApp</label><input type="number" min="0" max="10" value="${p.whatsapp}" oninput="setPieza(${p.id}, 'whatsapp', this.value)"></div>
+                    <div class="batch-item"><label>💬 SMS</label><input type="number" min="0" max="10" value="${p.sms}" oninput="setPieza(${p.id}, 'sms', this.value)"></div>
+                </div>
+                ${htmlUrls}
+                <div class="pieza-prev">Content: <code id="prev_${p.id}"></code></div>`;
+            cont.appendChild(div);
+            pintarPreviewPieza(p.id);
+        });
+    }
+
+    // ================= GENERACIÓN =================
     function generarLote() {
-        let journeyNum = document.getElementById('journey_num').value.trim().toLowerCase() || 'j1';
-        const linea = obtenerValorCampo('linea_presupuestal');
-        const campana = obtenerValorCampo('campana');
-        const producto = obtenerValorCampo('producto');
-        const tipoBase = obtenerValorCampo('tipo_base');
-        const segmento = obtenerValorCampo('segmento');
-        const canal = obtenerValorCampo('canal');
-        const fecha = document.getElementById('fecha').value.trim().toLowerCase() || '082026';
-        const urlBase = document.getElementById('url_base').value.trim();
+        mensaje('status-generar', '', '');
+        const journey = journeyName();
+        if (!journey) { mensaje('status-generar', '⚠️ Completa N° de Journey, Segmento, Línea, Producto principal, Campaña y Fecha de inicio.', 'error'); return; }
+        if (piezas.length === 0) { mensaje('status-generar', '⚠️ Agrega al menos una pieza.', 'error'); return; }
+        const comboCorto = piezas.findIndex(p => productoPieza(p) === 'cmb' && comboPieza(p).length < 2);
+        if (comboCorto >= 0) { mensaje('status-generar', `⚠️ La pieza ${comboCorto + 1} es un combo: elige al menos 2 productos${piezas[comboCorto].producto === 'cmb' ? '' : ' en el combo del journey'}.`, 'error'); return; }
+        const sinImpactos = piezas.findIndex(p => p.email + p.whatsapp + p.sms === 0);
+        if (sinImpactos >= 0) { mensaje('status-generar', `⚠️ La pieza ${sinImpactos + 1} no tiene impactos (Email, WhatsApp o SMS).`, 'error'); return; }
 
         loteActualCalculado = [];
         const tbody = document.getElementById('filas-lote');
         tbody.innerHTML = '';
+        const vistos = new Set();
+        let duplicado = '';
 
-        const tienOfertasMultiples = Object.keys(ofertasSeleccionadas).length > 0;
-        
-        if (tienOfertasMultiples) {
-            Object.entries(ofertasSeleccionadas).forEach(([oferta_code, oferta_data]) => {
-                const medios = [
-                    { nombre: 'email', cant: oferta_data.email },
-                    { nombre: 'whatsapp', cant: oferta_data.whatsapp },
-                    { nombre: 'sms', cant: oferta_data.sms }
-                ];
-                generarFilasLote(journeyNum, segmento, linea, producto, campana, tipoBase, oferta_code, canal, fecha, urlBase, medios, tbody, oferta_data);
-            });
-        } else {
-            const mediosConfig = [
-                { nombre: 'email', cant: parseInt(document.getElementById('cant_email').value) || 0 },
-                { nombre: 'whatsapp', cant: parseInt(document.getElementById('cant_whatsapp').value) || 0 },
-                { nombre: 'sms', cant: parseInt(document.getElementById('cant_sms').value) || 0 }
-            ];
-            const oferta = obtenerValorCampo('oferta');
-            generarFilasLote(journeyNum, segmento, linea, producto, campana, tipoBase, oferta, canal, fecha, urlBase, mediosConfig, tbody);
-        }
-
-        if (loteActualCalculado.length > 0) {
-            document.getElementById('result-box-lote').style.display = 'block';
-        } else {
-            alert('Por favor indica al menos 1 impacto en alguno de los medios o selecciona una oferta.');
-        }
-    }
-
-    function generarFilasLote(journeyNum, segmento, linea, producto, campana, tipoBase, oferta, canal, fecha, urlBase, medios, tbody, oferta_data) {
-        const esCombo = oferta.startsWith('c_');
-        let productosAExpandir = [];
-        
-        // Determinar qué productos expandir según el tipo de oferta
-        if (esCombo && comboAProductos[oferta]) {
-            productosAExpandir = comboAProductos[oferta];
-        } else if (producto) {
-            productosAExpandir = [producto];
-        } else {
-            productosAExpandir = [oferta];
-        }
-
-        medios.forEach(item => {
-            if (item.cant > 0) {
-                for (let i = 1; i <= item.cant; i++) {
-                    productosAExpandir.forEach(productoExpandido => {
-                        const basePart = tipoBase ? `_${tipoBase}` : '';
-                        
-                        let journeyName;
-                        let messageName;
-                        let utmCampaign;
-                        let utmContent;
-                        
-                        // LÓGICA ESPECIAL PARA NBE
-                        if (campana === 'nbe') {
-                            journeyName = `${journeyNum}_${segmento}_${linea}_${campana}_${canal}_${fecha}`;
-                            utmCampaign = `${segmento}_${linea}_${campana}_${canal}`;
-                            
-                            if (esCombo) {
-                                // NBE + COMBO: usa el código del combo, sin producto del campo
-                                messageName = `${segmento}_${linea}_${campana}_${oferta}_${item.nombre}_${i}`;
-                                utmContent = `${segmento}_${linea}_${campana}_${oferta}_${item.nombre}_${i}`;
-                            } else {
-                                // NBE + INDIVIDUAL: usa siempre el producto del campo
-                                messageName = `${segmento}_${linea}_${campana}_${producto}_${oferta}_${item.nombre}_${i}`;
-                                utmContent = `${segmento}_${linea}_${campana}_${producto}_${oferta}_${item.nombre}_${i}`;
+        piezas.forEach(p => {
+            const base = contentBase(p);
+            const prod = productoPieza(p);
+            [['email', p.email], ['whatsapp', p.whatsapp], ['sms', p.sms]].forEach(([medio, cant]) => {
+                for (let i = 1; i <= cant; i++) {
+                    const content = `${base}_${medio}${i}`;
+                    if (vistos.has(content)) duplicado = content;
+                    vistos.add(content);
+                    // Un combo es UNA pieza con varios productos: una fila por cada enlace de producto
+                    const enlaces = prod === 'cmb'
+                        ? comboPieza(p).map(c => ({ etiqueta: c.producto.toUpperCase(), url: p.urls[c.producto] || urlSugerida(c.producto, c.accion) }))
+                        : [{ etiqueta: '', url: p.url || urlSugerida(prod, accionContent(p)) }];
+                    enlaces.forEach(enl => {
+                        let urlFinal = '---';
+                        if (enl.url) {
+                            if (esUrlBitly(enl.url)) urlFinal = enl.url; // Bitly: sin UTM para no romper el enlace
+                            else {
+                                const conector = enl.url.includes('?') ? '&' : '?';
+                                urlFinal = `${enl.url}${conector}utm_source=sfmc&utm_medium=${medio}&utm_campaign=${journey}&utm_content=${content}`;
                             }
                         }
-                        // LÓGICA PARA COMBOS (no NBE)
-                        else if (esCombo) {
-                            journeyName = `${journeyNum}_${segmento}_${linea}_${campana}_${canal}_${fecha}`;
-                            messageName = `${segmento}_${linea}_${campana}_${oferta}_${item.nombre}_${i}`;
-                            utmCampaign = `${segmento}_${linea}_${campana}_${canal}`;
-                            utmContent = `${segmento}_${linea}_${campana}_${oferta}_${item.nombre}_${i}`;
-                        }
-                        // LÓGICA PARA OFERTAS INDIVIDUALES (no NBE)
-                        else {
-                            journeyName = `${journeyNum}_${segmento}_${linea}_${producto}_${campana}${basePart}_${oferta}_${canal}_${fecha}`;
-                            messageName = `${segmento}_${linea}_${productoExpandido}_${campana}${basePart}_${oferta}_${item.nombre}_${i}`;
-                            utmCampaign = `${segmento}_${linea}_${productoExpandido}_${campana}${basePart}_${oferta}_${canal}`;
-                            utmContent = `${segmento}_${linea}_${productoExpandido}_${campana}_${oferta}_${item.nombre}_${i}`;
-                        }
-                        
-                        journeyName = limpiarUnderscores(journeyName).toLowerCase();
-                        messageName = limpiarUnderscores(messageName).toLowerCase();
-                        utmCampaign = limpiarUnderscores(utmCampaign).toLowerCase();
-                        utmContent = limpiarUnderscores(utmContent).toLowerCase();
-
-                        let urlFinal = "---";
-                        let urlAUsar = urlBase;
-                        
-                        // Asignar URL predeterminada si existe (por producto, o por código de oferta en ofertas individuales)
-                        const urlPredeterminada = ofertasAUrls[productoExpandido] || (!esCombo ? ofertasAUrls[oferta] : '');
-                        if (urlPredeterminada && !urlAUsar) {
-                            urlAUsar = urlPredeterminada;
-                        }
-                        
-                        // URL escrita en la tarjeta de la oferta (combos: por producto; individuales: por código de oferta)
-                        const urlDeOferta = oferta_data && oferta_data.urls
-                            ? (oferta_data.urls[productoExpandido] || (!esCombo ? oferta_data.urls[oferta] : ''))
-                            : '';
-                        if (urlDeOferta) {
-                            urlAUsar = urlDeOferta;
-                        }
-                        
-                        if (urlAUsar) {
-                            if (esUrlBitly(urlAUsar)) {
-                                // Bitly (ej. mensajes de uso que van a la app): NO se agrega UTM para no romper el enlace
-                                urlFinal = urlAUsar;
-                            } else {
-                                const conector = urlAUsar.includes('?') ? '&' : '?';
-                                urlFinal = `${urlAUsar}${conector}utm_source=sfmc&utm_medium=${item.nombre}&utm_campaign=${utmCampaign}&utm_content=${utmContent}`;
-                            }
-                        }
-
-                        loteActualCalculado.push({
-                            medio: item.nombre,
-                            impacto: i,
-                            journeyName,
-                            messageName,
-                            utmCampaign,
-                            utmContent,
-                            urlFinal
-                        });
-
+                        const sub = subSlot(p);
+                        loteActualCalculado.push({ medio, impacto: i, subcontenido: sub, journeyName: journey,
+                            messageName: content, utmCampaign: journey, utmContent: content, urlFinal });
                         const tr = document.createElement('tr');
-                        tr.innerHTML = `<td><strong>${item.nombre}</strong></td><td>Impacto ${i}</td><td><code>${journeyName}</code></td><td><code>${messageName}</code></td><td><code>${utmCampaign}</code></td><td><code>${utmContent}</code></td><td><code>${urlFinal}</code></td>`;
+                        tr.innerHTML = `<td><strong>${medio}</strong></td><td>Impacto ${i}${enl.etiqueta ? '<br><small>Enlace ' + enl.etiqueta + '</small>' : ''}</td><td>${sub}</td><td><code>${journey}</code></td><td><code>${content}</code></td><td><code>${journey}</code></td><td><code>${content}</code></td><td><code>${urlFinal}</code></td>`;
                         tbody.appendChild(tr);
                     });
                 }
-            }
+            });
         });
+
+        document.getElementById('result-box-lote').style.display = 'block';
+        if (duplicado) mensaje('status-generar', `⚠️ Hay dos piezas que generan el mismo nombre (${duplicado}). Cambia el sub-contenido, el producto o la acción de una de ellas.`, 'error');
     }
 
     function copiarTablaMasiva() {
         if (loteActualCalculado.length === 0) return;
-        let textoTSV = "Medio\tImpacto\tJourney Name\tMessage Name\tUTM Campaign\tUTM Content\tURL Final\n";
-        loteActualCalculado.forEach(item => {
-            textoTSV += `${item.medio}\t${item.impacto}\t${item.journeyName}\t${item.messageName}\t${item.utmCampaign}\t${item.utmContent}\t${item.urlFinal}\n`;
+        let tsv = "Medio\tImpacto\tSub-contenido\tJourney Name\tContent Name\tUTM Campaign\tUTM Content\tURL Final\n";
+        loteActualCalculado.forEach(r => {
+            tsv += `${r.medio}\t${r.impacto}\t${r.subcontenido}\t${r.journeyName}\t${r.messageName}\t${r.utmCampaign}\t${r.utmContent}\t${r.urlFinal}\n`;
         });
-        navigator.clipboard.writeText(textoTSV).then(() => {
-            alert('✨ Copiado exitosamente. Puedes pegarlo en Excel (Ctrl + V).');
-        });
+        navigator.clipboard.writeText(tsv).then(() => mensaje('status-mensaje', '✨ Tabla copiada. Puedes pegarla en Excel (Ctrl + V).', 'success'));
     }
 
-    // Nombre de quien diligencia (respeta mayúsculas, no pasa por el naming)
+    // ================= GOOGLE SHEETS =================
     function obtenerDiligenciadoPor() {
         const select = document.getElementById('diligenciado_por');
-        if (!select) return '';
-        if (select.value === 'CUSTOM') {
-            return document.getElementById('diligenciado_por_custom').value.trim();
-        }
+        if (select.value === 'CUSTOM') return document.getElementById('diligenciado_por_custom').value.trim();
         return select.value.trim();
     }
 
     function guardarLoteEnBitacora() {
         if (loteActualCalculado.length === 0) return;
         const btn = document.getElementById('btn-guardar-lote');
-        const statusDiv = document.getElementById('status-mensaje');
         const diligenciadoPor = obtenerDiligenciadoPor();
         if (!diligenciadoPor) {
-            statusDiv.textContent = '⚠️ Selecciona quién diligenció el formulario (campo "Diligenciado por") antes de registrar en Google Sheets.';
-            statusDiv.className = 'status-alert error';
+            mensaje('status-mensaje', '⚠️ Selecciona quién diligenció el formulario (campo "Diligenciado por") antes de registrar en Google Sheets.', 'error');
             document.getElementById('diligenciado_por').focus();
             return;
         }
         btn.disabled = true;
         btn.innerText = "⏳ Guardando en Google Sheets...";
-
-        const promesas = loteActualCalculado.map(registro => {
-            const payload = {
-                action: "save",
-                medio: registro.medio,
-                canal: document.getElementById('canal').value || '',
-                journeyName: registro.journeyName,
-                messageName: registro.messageName,
-                utmCampaign: registro.utmCampaign,
-                utmContent: registro.utmContent,
-                urlFinal: registro.urlFinal,
-                diligenciadoPor: diligenciadoPor
-            };
-            return fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) }).then(res => res.json());
-        });
-
+        const promesas = loteActualCalculado.map(r => fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "save", medio: r.medio, canal: 'md', journeyName: r.journeyName,
+                messageName: r.messageName, utmCampaign: r.utmCampaign, utmContent: r.utmContent,
+                urlFinal: r.urlFinal, diligenciadoPor })
+        }).then(res => res.json()));
         Promise.all(promesas).then(resultados => {
             if (resultados.every(r => r.success)) {
-                statusDiv.textContent = `✅ ${loteActualCalculado.length} registros guardados exitosamente en Google Sheets.`;
-                statusDiv.className = 'status-alert success';
-                btn.disabled = false;
-                btn.innerText = "💾 Registrar Lote en Google Sheets";
+                mensaje('status-mensaje', `✅ ${loteActualCalculado.length} registros guardados en Google Sheets.`, 'success');
                 setTimeout(() => cargarHistorialVisual(), 1000);
             } else {
-                statusDiv.textContent = '❌ Error al guardar algunos registros.';
-                statusDiv.className = 'status-alert error';
-                btn.disabled = false;
-                btn.innerText = "💾 Registrar Lote en Google Sheets";
+                mensaje('status-mensaje', '❌ Error al guardar algunos registros.', 'error');
             }
-        }).catch(err => {
-            statusDiv.textContent = `❌ Error al guardar: ${err.message}`;
-            statusDiv.className = 'status-alert error';
-            btn.disabled = false;
-            btn.innerText = "💾 Registrar Lote en Google Sheets";
-        });
+        }).catch(err => mensaje('status-mensaje', `❌ Error al guardar: ${err.message}`, 'error'))
+          .finally(() => { btn.disabled = false; btn.innerText = "💾 Registrar Lote en Google Sheets"; });
     }
 
     function cargarHistorialVisual() {
@@ -999,172 +1004,43 @@
             });
     }
 
-    function inicializarOfertasCheckboxes() {
-        const container = document.getElementById('lista_ofertas_dropdown');
-        container.innerHTML = '';
-        todasLasOfertas.forEach(oferta => {
+    function inicializarTablaCodigos() {
+        const cols = { 'Segmento': CATALOGO.tribu, 'Línea': CATALOGO.linea, 'Producto': CATALOGO.producto,
+                       'Campaña': CATALOGO.campana, 'Tipo de base': CATALOGO.tipo_base,
+                       'Sub-contenido': CATALOGO.subcontenido,
+                       'Sub segmento': Object.values(CATALOGO.segmentos).flat(), 'Acción': CATALOGO.accion };
+        const cont = document.getElementById('tabla_codigos');
+        Object.entries(cols).forEach(([t, lista]) => {
             const div = document.createElement('div');
-            div.style.cssText = 'display: flex; align-items: center; padding: 8px 10px; border-bottom: 1px solid #e2e8f0;';
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.id = `chk_${oferta.code}`;
-            checkbox.value = oferta.code;
-            checkbox.style.cssText = 'margin-right: 10px; flex-shrink: 0; width: 16px; height: 16px; cursor: pointer;';
-            checkbox.onchange = () => manejarSeleccionOferta(oferta.code, oferta.label, checkbox.checked);
-            const label = document.createElement('label');
-            label.htmlFor = `chk_${oferta.code}`;
-            label.textContent = oferta.label;
-            label.style.cssText = 'margin: 0; cursor: pointer; font-size: 12px; user-select: none;';
-            div.appendChild(checkbox);
-            div.appendChild(label);
-            container.appendChild(div);
+            div.className = 'codes-col';
+            div.innerHTML = `<strong>${t}</strong>` + lista.map(([c, l]) => `<div><code>${c}</code> ${l.split(' - ').slice(1).join(' - ') || l}</div>`).join('');
+            cont.appendChild(div);
         });
-    }
-
-    function filtrarOfertasBusqueda() {
-        const busqueda = document.getElementById('buscar_oferta').value.toLowerCase();
-        const checkboxes = document.querySelectorAll('#lista_ofertas_dropdown > div');
-        checkboxes.forEach(div => {
-            const label = div.querySelector('label').textContent.toLowerCase();
-            div.style.display = label.includes(busqueda) ? 'flex' : 'none';
-        });
-    }
-
-    function manejarSeleccionOferta(oferta_code, oferta_label, isChecked) {
-        if (isChecked) {
-            const esCombo = oferta_code.startsWith('c_');
-            let productosExpandidos = [oferta_code];
-            if (esCombo && comboAProductos[oferta_code]) {
-                productosExpandidos = comboAProductos[oferta_code];
-            }
-            ofertasSeleccionadas[oferta_code] = {
-                label: oferta_label,
-                esCombo: esCombo,
-                productosExpandidos: productosExpandidos,
-                email: 0,
-                whatsapp: 0,
-                sms: 0,
-                urls: {}
-            };
-            productosExpandidos.forEach(producto => {
-                // Asignar URL predeterminada si existe
-                ofertasSeleccionadas[oferta_code].urls[producto] = ofertasAUrls[producto] || '';
-            });
-        } else {
-            delete ofertasSeleccionadas[oferta_code];
-        }
-        actualizarMatrizOfertas();
-    }
-
-    function actualizarMatrizOfertas() {
-        const container = document.getElementById('ofertas_matriz');
-        const containerParent = document.getElementById('ofertas_seleccionadas_container');
-        const selectorGeneral = document.getElementById('selector_multicanal_general');
-        
-        if (Object.keys(ofertasSeleccionadas).length === 0) {
-            containerParent.style.display = 'none';
-            selectorGeneral.style.display = 'block';
-            return;
-        }
-        
-        containerParent.style.display = 'block';
-        selectorGeneral.style.display = 'none';
-        container.innerHTML = '';
-        
-        Object.entries(ofertasSeleccionadas).forEach(([code, data]) => {
-            const div = document.createElement('div');
-            div.style.cssText = 'background: white; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 10px;';
-            const esCombo = data.esCombo || false;
-            const productos = data.productosExpandidos || [code];
-            let labelDisplay = data.label;
-            if (esCombo) {
-                const parts = data.label.split(' - ');
-                if (parts.length === 2) {
-                    labelDisplay = `${parts[1].trim()} (${parts[0].trim()})`;
-                }
-            }
-            
-            let htmlImpactos = `
-                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;">
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <label style="font-size: 11px; font-weight: bold; color: #4a5568;">📧 Email:</label>
-                        <input type="number" min="0" max="10" value="${data.email}" onchange="actualizarImpactoOferta('${code}', 'email', this.value)" style="width: 50px; padding: 4px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12px;">
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <label style="font-size: 11px; font-weight: bold; color: #4a5568;">📱 WhatsApp:</label>
-                        <input type="number" min="0" max="10" value="${data.whatsapp}" onchange="actualizarImpactoOferta('${code}', 'whatsapp', this.value)" style="width: 50px; padding: 4px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12px;">
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <label style="font-size: 11px; font-weight: bold; color: #4a5568;">💬 SMS:</label>
-                        <input type="number" min="0" max="10" value="${data.sms}" onchange="actualizarImpactoOferta('${code}', 'sms', this.value)" style="width: 50px; padding: 4px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12px;">
-                    </div>
-                </div>
-            `;
-            
-            let htmlUrls = '';
-            if (esCombo) {
-                htmlUrls += `<div style="border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px;">
-                    <strong style="font-size: 12px; color: #2d3748; display: block; margin-bottom: 8px;">🔗 URLs por Producto:</strong>
-                `;
-                productos.forEach(producto => {
-                    const urlValue = data.urls[producto] || '';
-                    const productoLabel = producto.toUpperCase();
-                    htmlUrls += `
-                        <div style="margin-bottom: 8px;">
-                            <label style="font-size: 11px; color: #4a5568; display: block; margin-bottom: 4px;">${productoLabel}</label>
-                            <input type="text" value="${urlValue}" placeholder="https://ejemplo.com/landing-${producto}" onchange="actualizarUrlOferta('${code}', '${producto}', this.value)" style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 11px; box-sizing: border-box;">
-                        </div>
-                    `;
-                });
-                htmlUrls += `</div>`;
-            } else {
-                htmlUrls += `
-                    <div style="border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px;">
-                        <label style="font-size: 11px; color: #4a5568; display: block; margin-bottom: 4px;">🔗 URL Base</label>
-                        <input type="text" value="${data.urls[code] || ''}" placeholder="https://ejemplo.com/landing" onchange="actualizarUrlOferta('${code}', '${code}', this.value)" style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 11px; box-sizing: border-box;">
-                    </div>
-                `;
-            }
-            
-            div.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <strong style="font-size: 13px;">${labelDisplay} ${esCombo ? '<span style="color: #4cbd74; font-size: 11px; margin-left: 6px;">🔀 Combo</span>' : ''}</strong>
-                    <button style="background: #fee2e2; color: #991b1b; border: none; border-radius: 4px; padding: 4px 8px; cursor: pointer; font-size: 12px;" onclick="removerOferta('${code}')">✕ Quitar</button>
-                </div>
-                ${htmlImpactos}
-                ${htmlUrls}
-            `;
-            container.appendChild(div);
-        });
-    }
-
-    function removerOferta(oferta_code) {
-        delete ofertasSeleccionadas[oferta_code];
-        document.getElementById(`chk_${oferta_code}`).checked = false;
-        actualizarMatrizOfertas();
-    }
-
-    function actualizarImpactoOferta(oferta_code, medio, valor) {
-        if (ofertasSeleccionadas[oferta_code]) {
-            ofertasSeleccionadas[oferta_code][medio] = parseInt(valor) || 0;
-        }
-    }
-
-    function actualizarUrlOferta(oferta_code, producto, valor) {
-        if (ofertasSeleccionadas[oferta_code]) {
-            if (!ofertasSeleccionadas[oferta_code].urls) {
-                ofertasSeleccionadas[oferta_code].urls = {};
-            }
-            ofertasSeleccionadas[oferta_code].urls[producto] = valor.trim();
-        }
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-        actualizarOpcionesTipoBase();
-        inicializarOfertasCheckboxes();
-        document.getElementById('buscar_oferta').addEventListener('input', filtrarOfertasBusqueda);
+        llenarSelect('tribu', CATALOGO.tribu, '--Selecciona--');
+        llenarSelect('accion_journey', CATALOGO.accion.filter(([c]) => c !== 'gen'), '--Selecciona (opcional)--');
+        llenarSelect('linea', CATALOGO.linea, '--Selecciona--');
+        llenarSelect('producto', CATALOGO.producto, '--Selecciona--');
+        llenarSelect('campana', CATALOGO.campana, '--Selecciona--');
+        actualizarTiposBase();
+        inicializarTablaCodigos();
+        ['journey_num', 'tribu', 'linea', 'producto', 'accion_journey', 'campana', 'tipo_base', 'fecha'].forEach(id => {
+            document.getElementById(id).addEventListener('input', actualizarPreview);
+            document.getElementById(id).addEventListener('change', actualizarPreview);
+        });
+        document.getElementById('accion_journey').addEventListener('change', pintarPiezas);
+        document.getElementById('tribu').addEventListener('change', pintarPiezas);
+        document.getElementById('producto').addEventListener('change', () => { actualizarAccionJourney(); actualizarTiposBase(); actualizarPreview(); pintarComboJourney(); pintarPiezas(); });
+        document.getElementById('campana').addEventListener('change', () => { actualizarTiposBase(); actualizarPreview(); pintarPiezas(); });
+        agregarPieza();
+        actualizarPreview();
     });
 </script>
 
+
+
 </body>
+
 </html>
