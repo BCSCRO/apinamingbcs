@@ -460,11 +460,11 @@
         <div class="formula">{segmento}_{identificador}[-{acción}][_{sub segmento}]_{medio}{n}</div>
         <p style="font-size: 12px; color: #4a5568; margin: 4px 0;"><strong>Identificador:</strong> de qué trata la pieza (producto, campaña, tipo de base o sub-contenido). <strong>Acción:</strong> lo que se pide (us, ap, sol, ac, cdc…); por defecto la del journey. <strong>Segmento:</strong> el mismo del journey (per, pen, mic, pym). <strong>Sub segmento:</strong> solo Bre-B, Visa o XPay. Campaña, línea, tipo de base y fecha no se repiten: ya están en el journey.</p>
         <p style="font-size: 12px; color: #4a5568; margin: 8px 0 20px;">
-            Preaprobados, solicitud: <code>pa-sol_email1</code><br>
-            Compra de cartera TDC: <code>tdc-cdc_email1</code><br>
-            Premio Amigo, uso: <code>pam-us_whatsapp1</code><br>
-            Primas Seguros: <code>seg-prim_email1</code><br>
-            Bre-B Nequi Lovers: <code>general_nequilovers_email1</code>
+            Preaprobados, solicitud: <code>per_pa-sol_email1</code><br>
+            Compra de cartera TDC: <code>per_tdc-cdc_email1</code><br>
+            Premio Amigo, uso: <code>per_pam-us_whatsapp1</code><br>
+            Primas Seguros: <code>per_primseg_email1</code><br>
+            Bre-B Nequi Lovers, uso: <code>per_breb-us_nequilovers_email1</code>
         </p>
 
         <h4 style="color: var(--banco-blue); margin-bottom: 12px;">3️⃣ Combos</h4>
@@ -484,7 +484,7 @@
                         <th>Fecha</th>
                         <th>Medio</th>
                         <th>Journey Name</th>
-                        <th>Message Name</th>
+                        <th>Content Name</th>
                         <th>UTM Campaign</th>
                         <th>Diligenciado por</th>
                     </tr>
@@ -893,7 +893,7 @@
         if (!journey) { mensaje('status-generar', '⚠️ Completa N° de Journey, Segmento, Línea, Producto principal, Campaña y Fecha de inicio.', 'error'); return; }
         if (piezas.length === 0) { mensaje('status-generar', '⚠️ Agrega al menos una pieza.', 'error'); return; }
         const comboCorto = piezas.findIndex(p => productoPieza(p) === 'cmb' && comboPieza(p).length < 2);
-        if (comboCorto >= 0) { mensaje('status-generar', `⚠️ La pieza ${comboCorto + 1} es un combo: elige al menos 2 productos${piezas[comboCorto].producto === 'cmb' ? '' : ' en el combo del journey'}.`, 'error'); return; }
+        if (comboCorto >= 0) { mensaje('status-generar', `⚠️ La pieza ${comboCorto + 1} es un combo: elige al menos 2 productos${comboPieza(piezas[comboCorto]) === comboJourney ? ' en el combo del journey' : ''}.`, 'error'); return; }
         const sinImpactos = piezas.findIndex(p => p.email + p.whatsapp + p.sms === 0);
         if (sinImpactos >= 0) { mensaje('status-generar', `⚠️ La pieza ${sinImpactos + 1} no tiene impactos (Email, WhatsApp o SMS).`, 'error'); return; }
 
