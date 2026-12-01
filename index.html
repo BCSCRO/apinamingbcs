@@ -792,13 +792,7 @@
     // Producto de la pieza (para enlaces y combos): el identificador si es producto; si no, el del journey
     function productoPieza(p) { const id = identPieza(p); return esProducto(id) ? id : valor('producto'); }
     // Acción del content: la de la pieza, la del journey, o ninguna
-    function accionContent(p) {
-        if (p.accion === 'none') return '';
-        if (p.accion) return p.accion;
-        // Las acciones solo de journey (ej. rea) no pasan al content
-        const accJ = valor('accion_journey');
-        return CATALOGO.accionSoloJourney.some(([c]) => c === accJ) ? '' : accJ;
-    }
+    function accionContent(p) { return p.accion === 'none' ? '' : (p.accion || valor('accion_journey') || ''); }
     // Lista de identificadores agrupada (sin repetir códigos)
     function identificadores() {
         const vistos = new Set(), grupos = {};
