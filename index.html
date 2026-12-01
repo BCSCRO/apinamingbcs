@@ -514,7 +514,7 @@
             ['cmi', 'CMI - CMI'], ['otr', 'OTR - Otras campañas'], ['tx', 'TX - Transaccionalidad']
         ],
         producto: [
-            ['cad', 'CAD - Cuentamiga'], ['alc', 'ALC - Alcancía'], ['tdc', 'TDC - Tarjeta de crédito'],
+            ['gen', 'GEN - General (sin producto)'], ['cad', 'CAD - Cuentamiga'], ['alc', 'ALC - Alcancía'], ['tdc', 'TDC - Tarjeta de crédito'],
             ['td', 'TD - Tarjeta débito'], ['crd', 'CRD - Crédito libre inversión'], ['viv', 'VIV - Vivienda'],
             ['lbr', 'LBR - Libranza'], ['mic', 'MIC - Microcrédito'], ['rem', 'REM - Remesas'],
             ['fics', 'FICS - FICS'], ['cdt', 'CDT - CDT'], ['seg', 'SEG - Seguros'],
@@ -699,7 +699,7 @@
 
     function comboHTML(duenio) {
         const combo = comboDe(duenio);
-        const filas = CATALOGO.producto.filter(([c]) => c !== 'cmb').map(([code, label]) => {
+        const filas = CATALOGO.producto.filter(([c]) => c !== 'cmb' && c !== 'gen').map(([code, label]) => {
             const item = combo.find(x => x.producto === code);
             return `<div class="combo-item ${item ? 'on' : ''}">
                 <label><input type="checkbox" ${item ? 'checked' : ''} onchange="toggleCombo('${duenio}', '${code}', this.checked)"> ${label}</label>
