@@ -556,7 +556,9 @@
             ['gen', 'GEN - General / informativo'], ['ap', 'AP - Apertura'], ['us', 'US - Uso'],
             ['ac', 'AC - Activación'], ['sol', 'SOL - Solicitud / colocación'],
             ['cdc', 'CDC - Compra de cartera'], ['ben', 'BEN - Beneficios'], ['gan', 'GAN - Ganadores'], ['ref', 'REF - Referidos']
-        ]
+        ],
+        // Acciones que solo se eligen en el journey (no en piezas ni combos)
+        accionSoloJourney: [['rea', 'REA - Reactivación (solo journey)']]
     };
 
     // URL sugerida según producto + acción (se puede cambiar en cada pieza)
@@ -790,7 +792,13 @@
     // Producto de la pieza (para enlaces y combos): el identificador si es producto; si no, el del journey
     function productoPieza(p) { const id = identPieza(p); return esProducto(id) ? id : valor('producto'); }
     // Acción del content: la de la pieza, la del journey, o ninguna
-    function accionContent(p) { return p.accion === 'none' ? '' : (p.accion || valor('accion_journey') || ''); }
+    function accionContent(p) {
+        if (p.accion === 'none') return '';
+        if (p.accion) return p.accion;
+        // Las acciones solo de journey (ej. rea) no pasan al content
+        const accJ = valor('accion_journey');
+        return CATALOGO.accionSoloJourney.some(([c]) => c === accJ) ? '' : accJ;
+    }
     // Lista de identificadores agrupada (sin repetir códigos)
     function identificadores() {
         const vistos = new Set(), grupos = {};
@@ -1008,7 +1016,7 @@
         const cols = { 'Segmento': CATALOGO.tribu, 'Línea': CATALOGO.linea, 'Producto': CATALOGO.producto,
                        'Campaña': CATALOGO.campana, 'Tipo de base': CATALOGO.tipo_base,
                        'Sub-contenido': CATALOGO.subcontenido,
-                       'Sub segmento': Object.values(CATALOGO.segmentos).flat(), 'Acción': CATALOGO.accion };
+                       'Sub segmento': Object.values(CATALOGO.segmentos).flat(), 'Acción': [...CATALOGO.accion, ...CATALOGO.accionSoloJourney] };
         const cont = document.getElementById('tabla_codigos');
         Object.entries(cols).forEach(([t, lista]) => {
             const div = document.createElement('div');
@@ -1020,7 +1028,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
         llenarSelect('tribu', CATALOGO.tribu, '--Selecciona--');
-        llenarSelect('accion_journey', CATALOGO.accion.filter(([c]) => c !== 'gen'), '--Selecciona (opcional)--');
+        llenarSelect('accion_journey', [...CATALOGO.accion.filter(([c]) => c !== 'gen'), ...CATALOGO.accionSoloJourney], '--Selecciona (opcional)--');
         llenarSelect('linea', CATALOGO.linea, '--Selecciona--');
         llenarSelect('producto', CATALOGO.producto, '--Selecciona--');
         llenarSelect('campana', CATALOGO.campana, '--Selecciona--');
