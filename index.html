@@ -967,22 +967,32 @@
             return;
         }
         btn.disabled = true;
-        btn.innerText = "⏳ Guardando en Google Sheets...";
-        const promesas = loteActualCalculado.map(r => fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "save", medio: r.medio, canal: 'md', journeyName: r.journeyName,
-                messageName: r.messageName, utmCampaign: r.utmCampaign, utmContent: r.utmContent,
-                urlFinal: r.urlFinal, diligenciadoPor })
-        }).then(res => res.json()));
-        Promise.all(promesas).then(resultados => {
-            if (resultados.every(r => r.success)) {
-                mensaje('status-mensaje', `✅ ${loteActualCalculado.length} registros guardados en Google Sheets.`, 'success');
+        // Se guarda UNA fila a la vez: si se envían todas juntas, Google Sheets pisa unas con otras y se pierden registros
+        const filas = loteActualCalculado.slice();
+        const total = filas.length;
+        (async () => {
+            let guardados = 0;
+            try {
+                for (const r of filas) {
+                    btn.innerText = `⏳ Guardando en Google Sheets... (${guardados + 1} de ${total})`;
+                    const res = await fetch(APPS_SCRIPT_URL, {
+                        method: "POST",
+                        body: JSON.stringify({ action: "save", medio: r.medio, canal: 'md', journeyName: r.journeyName,
+                            messageName: r.messageName, utmCampaign: r.utmCampaign, utmContent: r.utmContent,
+                            urlFinal: r.urlFinal, diligenciadoPor })
+                    }).then(res => res.json());
+                    if (!res.success) throw new Error(`la fila ${r.messageName} no se guardó`);
+                    guardados++;
+                }
+                mensaje('status-mensaje', `✅ ${guardados} de ${total} registros guardados en Google Sheets.`, 'success');
                 setTimeout(() => cargarHistorialVisual(), 1000);
-            } else {
-                mensaje('status-mensaje', '❌ Error al guardar algunos registros.', 'error');
+            } catch (err) {
+                mensaje('status-mensaje', `❌ Se guardaron ${guardados} de ${total} registros. Error: ${err.message}. Revisa el historial antes de volver a registrar para no duplicar.`, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "💾 Registrar Lote en Google Sheets";
             }
-        }).catch(err => mensaje('status-mensaje', `❌ Error al guardar: ${err.message}`, 'error'))
-          .finally(() => { btn.disabled = false; btn.innerText = "💾 Registrar Lote en Google Sheets"; });
+        })();
     }
 
     function cargarHistorialVisual() {
