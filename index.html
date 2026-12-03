@@ -441,7 +441,7 @@
                 <li><strong>Campaña</strong> (BREB, VISA, HOP, PAM…): de qué campaña es el journey. Va en el journey.</li>
                 <li><strong>Tipo de base</strong> (PA, PO, VF, ACT, MEJ…): cómo se armó la base. Va en el journey.</li>
                 <li><strong>Sub-contenido</strong> (GEN, BREB, VISATD, PAMNC, ETN, XPAY…): el tema de la pieza dentro del journey. Va en el content.</li>
-                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay): se pega al sub-contenido con guion: <code>breb-nequilovers</code>, <code>visatd-frecuentes</code>.</li>
+                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay; alivcob, dctasa de Sismo Banco y Sismo Fundación): se pega al sub-contenido con guion: <code>breb-nequilovers</code>, <code>visatd-frecuentes</code>.</li>
                 <li><strong>Producto + Acción</strong> (CAD + apertura, ALC + uso, CRD + solicitud…): qué producto promueve la pieza y qué se le pide al cliente. Va en el content.</li>
                 <li>Si un dato no aplica se escribe <code>gen</code>. Solo se usa <code>_</code> entre posiciones; dentro de un combo se usa <code>-</code>.</li>
                 <li>Fecha siempre DDMMAA (día, mes, año; ej. 181126 = 18 de noviembre de 2026). Pruebas: empiezan con <code>test_</code>.</li>
@@ -458,7 +458,7 @@
 
         <h4 style="color: var(--banco-blue); margin-bottom: 12px;">2️⃣ Content Name</h4>
         <div class="formula">{segmento}_{identificador}[-{acción}][_{sub segmento}]_{medio}{n}</div>
-        <p style="font-size: 12px; color: #4a5568; margin: 4px 0;"><strong>Identificador:</strong> de qué trata la pieza (producto, campaña, tipo de base o sub-contenido). <strong>Acción:</strong> lo que se pide (us, ap, sol, ac, cdc…); por defecto la del journey. <strong>Segmento:</strong> el mismo del journey (per, pen, mic, pym). <strong>Sub segmento:</strong> solo Bre-B, Visa o XPay. Campaña, línea, tipo de base y fecha no se repiten: ya están en el journey.</p>
+        <p style="font-size: 12px; color: #4a5568; margin: 4px 0;"><strong>Identificador:</strong> de qué trata la pieza (producto, campaña, tipo de base o sub-contenido). <strong>Acción:</strong> lo que se pide (us, ap, sol, ac, cdc…); por defecto la del journey. <strong>Segmento:</strong> el mismo del journey (per, pen, mic, pym). <strong>Sub segmento:</strong> solo Bre-B, Visa, XPay, Sismo Banco o Sismo Fundación. Campaña, línea, tipo de base y fecha no se repiten: ya están en el journey.</p>
         <p style="font-size: 12px; color: #4a5568; margin: 8px 0 20px;">
             Preaprobados, solicitud: <code>per_pa-sol_email1</code><br>
             Compra de cartera TDC: <code>per_tdc-cdc_email1</code><br>
@@ -528,7 +528,7 @@
             ['alc', 'ALC - Apertura Alcancía'], ['siigo', 'SIIGO - SIIGO'], ['hop', 'HOP - Hola perdido'],
             ['xpay', 'XPAY - XPay'], ['col', 'COL - Colmena'], ['simp', 'SIMP - Simplifica'],
             ['tsn', 'TSN - Traiga su nómina'], ['tsp', 'TSP - Traiga su pensión'], ['prim', 'PRIM - Primas (Seguros o CDT, según el producto)'], ['bf', 'BF - Bienestar Financiero'],
-            ['ctg', 'CTG - Contingencia'], ['cmipy', 'CMIPY - CMI PYMES'], ['cmipe', 'CMIPE - CMI Pensionados'], ['csem', 'CSEM - Capital Semilla'], ['ofi', 'OFI - Oficinas']
+            ['ctg', 'CTG - Contingencia'], ['cmipy', 'CMIPY - CMI PYMES'], ['cmipe', 'CMIPE - CMI Pensionados'], ['csem', 'CSEM - Capital Semilla'], ['ofi', 'OFI - Oficinas'], ['sisbcs', 'SISBCS - Sismo Banco'], ['sisfgs', 'SISFGS - Sismo Fundación']
         ],
         tipo_base: [
             ['gen', 'GEN - General'], ['pa', 'PA - Preaprobados'], ['po', 'PO - Preoferta'], ['vf', 'VF - Venta en frío'],
@@ -550,7 +550,8 @@
             breb: [['nuevos', 'NUEVOS - Los Nuevos'], ['perdidos', 'PERDIDOS - Los Perdidos'], ['sinllave', 'SINLLAVE - Los Sin Llave'],
                    ['nequilovers', 'NEQUILOVERS - Nequi Lovers'], ['tradicionales', 'TRADICIONALES - Tradicionales']],
             visa: [['inactivos', 'INACTIVOS - Inactivos'], ['aprendices', 'APRENDICES - Aprendices'], ['frecuentes', 'FRECUENTES - Frecuentes']],
-            xpay: [['and', 'AND - Android'], ['ios', 'IOS - iOS']]
+            xpay: [['and', 'AND - Android'], ['ios', 'IOS - iOS']],
+            sis: [['alivcob', 'ALIVCOB - Alivios cobranzas'], ['dctasa', 'DCTASA - Crédito tasa descuento']]
         },
         accion: [
             ['gen', 'GEN - General / informativo'], ['ap', 'AP - Apertura'], ['us', 'US - Uso'],
@@ -577,7 +578,7 @@
     const accionDefecto = { crd: 'sol', mic: 'sol', lbr: 'sol', viv: 'sol', tdc: 'sol', cad: 'ap', alc: 'ap', fics: 'ap', cdt: 'ap', seg: 'ap', td: 'ac', rem: 'us' };
 
     // De qué grupo de segmentos depende cada sub-contenido o campaña
-    const grupoSegmentos = { breb: 'breb', visatd: 'visa', visatdc: 'visa', visa: 'visa', xpay: 'xpay' };
+    const grupoSegmentos = { breb: 'breb', visatd: 'visa', visatdc: 'visa', visa: 'visa', xpay: 'xpay', sisbcs: 'sis', sisfgs: 'sis' };
 
     // Tipos de base exclusivos de algunos productos
     // Tipos de base permitidos por producto (GEN siempre está disponible)
