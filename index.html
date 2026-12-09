@@ -396,7 +396,7 @@
         </div>
 
         <div class="step-title"><span>2</span> Las piezas del journey</div>
-        <div class="help">Agrega una pieza por cada sub-contenido (y sub segmento, si aplica). En cada una eliges el producto (o el combo), la acción y cuántos Email, WhatsApp y SMS lleva. Usa "Duplicar" para crear rápido piezas parecidas.</div>
+        <div class="help">Agrega una pieza por cada producto (y sub segmento, si aplica). En cada una eliges el producto (o el combo), la acción y cuántos Email, WhatsApp y SMS lleva. Usa "Duplicar" para crear rápido piezas parecidas.</div>
         <div id="piezas"></div>
         <button class="secondary-btn" onclick="agregarPieza()">➕ Agregar pieza</button>
 
@@ -438,10 +438,9 @@
         <div style="background: #f0fdf4; border: 2px solid var(--banco-green); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
             <h4 style="color: #2f855a; margin-top: 0;">Un dato, un solo lugar</h4>
             <ul style="font-size: 13px; line-height: 1.7; margin: 0; padding-left: 18px;">
-                <li><strong>Campaña</strong> (BREB, VISA, HOP, PAM…): de qué campaña es el journey. Va en el journey.</li>
+                <li><strong>Campaña</strong> (BREB, VISA, HOP, PAM…): de qué campaña es el journey. Va en el journey y en el content.</li>
                 <li><strong>Tipo de base</strong> (PA, PO, VF, ACT, MEJ…): cómo se armó la base. Va en el journey.</li>
-                <li><strong>Sub-contenido</strong> (GEN, BREB, VISATD, PAMNC, ETN, XPAY…): el tema de la pieza dentro del journey. Va en el content.</li>
-                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay; alivcob, dctasa de Sismo Banco y Sismo Fundación): se pega al sub-contenido con guion: <code>breb-nequilovers</code>, <code>visatd-frecuentes</code>.</li>
+                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay; alivcob, dctasa de Sismo Banco y Sismo Fundación; ayviv (Ayuda vivienda) en cualquier campaña): va al final del content, antes del medio: <code>per_breb_cad-us_nequilovers_email1</code>.</li>
                 <li><strong>Producto + Acción</strong> (CAD + apertura, ALC + uso, CRD + solicitud…): qué producto promueve la pieza y qué se le pide al cliente. Va en el content.</li>
                 <li>Si un dato no aplica se escribe <code>gen</code>. Solo se usa <code>_</code> entre posiciones; dentro de un combo se usa <code>-</code>.</li>
                 <li>Fecha siempre DDMMAA (día, mes, año; ej. 181126 = 18 de noviembre de 2026). Pruebas: empiezan con <code>test_</code>.</li>
@@ -457,18 +456,18 @@
         </p>
 
         <h4 style="color: var(--banco-blue); margin-bottom: 12px;">2️⃣ Content Name</h4>
-        <div class="formula">{segmento}_{identificador}[-{acción}][_{sub segmento}]_{medio}{n}</div>
-        <p style="font-size: 12px; color: #4a5568; margin: 4px 0;"><strong>Identificador:</strong> de qué trata la pieza (producto, campaña, tipo de base o sub-contenido). <strong>Acción:</strong> lo que se pide (us, ap, sol, ac, cdc…); por defecto la del journey. <strong>Segmento:</strong> el mismo del journey (per, pen, mic, pym). <strong>Sub segmento:</strong> solo Bre-B, Visa, XPay, Sismo Banco o Sismo Fundación. Campaña, línea, tipo de base y fecha no se repiten: ya están en el journey.</p>
+        <div class="formula">{segmento}_{campaña}_{producto}[-{acción}][_{sub segmento}]_{medio}{n}</div>
+        <p style="font-size: 12px; color: #4a5568; margin: 4px 0;"><strong>Segmento:</strong> el mismo del journey (per, pen, mic, pym). <strong>Campaña:</strong> la del journey (<code>gen</code> si no hay campaña). <strong>Producto:</strong> el de la pieza; por defecto el producto principal del journey. <strong>Acción:</strong> lo que se pide (us, ap, sol, ac, cdc…); por defecto la del journey. <strong>Sub segmento:</strong> los de Bre-B, Visa, XPay y Sismo con su campaña; Ayuda vivienda (ayviv) con cualquiera. Línea, tipo de base y fecha no se repiten: ya están en el journey.</p>
         <p style="font-size: 12px; color: #4a5568; margin: 8px 0 20px;">
-            Preaprobados, solicitud: <code>per_pa-sol_email1</code><br>
-            Compra de cartera TDC: <code>per_tdc-cdc_email1</code><br>
-            Premio Amigo, uso: <code>per_pam-us_whatsapp1</code><br>
-            Primas Seguros: <code>per_primseg_email1</code><br>
-            Bre-B Nequi Lovers, uso: <code>per_breb-us_nequilovers_email1</code>
+            Crédito libre inversión, solicitud: <code>per_gen_crd-sol_email1</code><br>
+            Compra de cartera TDC: <code>per_gen_tdc-cdc_email1</code><br>
+            Premio Amigo, uso de Cuentamiga: <code>per_pam_cad-us_whatsapp1</code><br>
+            Vivienda, Ayuda vivienda: <code>per_gen_viv-sol_ayviv_email1</code><br>
+            Bre-B Nequi Lovers, uso: <code>per_breb_cad-us_nequilovers_email1</code>
         </p>
 
         <h4 style="color: var(--banco-blue); margin-bottom: 12px;">3️⃣ Combos</h4>
-        <p style="font-size: 12px; color: #4a5568; margin: 0 0 20px;">Si el producto es <strong>CMB - Combo</strong>, el content sigue la regla general: empieza por la campaña (ej. <code>mic_nbe_email1</code>); solo si la campaña es GEN empieza por <code>cmb</code>. Se marcan los productos del combo solo para armar un enlace por producto (cada uno con su UTM)</p>
+        <p style="font-size: 12px; color: #4a5568; margin: 0 0 20px;">Si el producto es <strong>CMB - Combo</strong>, en la posición de producto del content va <code>cmb</code> (ej. <code>mic_nbe_cmb_email1</code>). Se marcan los productos del combo solo para armar un enlace por producto (cada uno con su UTM)</p>
 
         <h4 style="color: var(--banco-blue); margin-bottom: 12px;">4️⃣ Códigos</h4>
         <div id="tabla_codigos" class="codes-grid"></div>
@@ -531,7 +530,7 @@
             ['ctg', 'CTG - Contingencia'], ['cmipy', 'CMIPY - CMI PYMES'], ['cmipe', 'CMIPE - CMI Pensionados'], ['csem', 'CSEM - Capital Semilla'], ['ofi', 'OFI - Oficinas'], ['sisbcs', 'SISBCS - Sismo Banco'], ['sisfgs', 'SISFGS - Sismo Fundación']
         ],
         tipo_base: [
-            ['gen', 'GEN - General'], ['pa', 'PA - Preaprobados'], ['po', 'PO - Preoferta'], ['vf', 'VF - Venta en frío'],
+            ['gen', 'GEN - General'], ['pa', 'PA - Preaprobados'], ['pasal', 'PASAL - Preaprobados asalariados'], ['po', 'PO - Preoferta'], ['vf', 'VF - Venta en frío'],
             ['part', 'PART - Preaprobados retanqueo'], ['pocdc', 'POCDC - Preoferta compra de cartera'],
             ['cdc', 'CDC - Compra de cartera'], ['ces', 'CES - Cesión hipotecaria'], ['hip', 'HIP - Hipotecario'],
             ['mej', 'MEJ - Mejoramiento de vivienda'],
@@ -551,6 +550,8 @@
                    ['nequilovers', 'NEQUILOVERS - Nequi Lovers'], ['tradicionales', 'TRADICIONALES - Tradicionales']],
             visa: [['inactivos', 'INACTIVOS - Inactivos'], ['aprendices', 'APRENDICES - Aprendices'], ['frecuentes', 'FRECUENTES - Frecuentes']],
             xpay: [['and', 'AND - Android'], ['ios', 'IOS - iOS']],
+            // Sub segmentos disponibles en todas las piezas, con cualquier campaña
+            siempre: [['ayviv', 'AYVIV - Ayuda vivienda']],
             sis: [['alivcob', 'ALIVCOB - Alivios cobranzas'], ['dctasa', 'DCTASA - Crédito tasa descuento']]
         },
         accion: [
@@ -587,7 +588,7 @@
         alc: ['act', 'ina'],
         tdc: ['pa', 'vf', 'cdc', 'act', 'ina'],
         td: ['act', 'ina'],
-        crd: ['pa', 'vf'],
+        crd: ['pa', 'pasal', 'vf'],
         rem: ['vf', 'act', 'ina'],
         fics: ['vf', 'act', 'ina'],
         seg: ['vf', 'act', 'ina'],
@@ -782,12 +783,13 @@
     }
     function segmentosDisponibles(p) {
         const id = identPieza(p);
-        return segmentosPara(id === 'general' ? 'gen' : id, campanaPieza(p));
+        return segmentosPara(null, campanaPieza(p));
     }
 
     // Identificador del mensaje: producto, campaña, base o sub-contenido. Por defecto, el producto del journey
     // Identificador por defecto: la campaña del journey (ej. breb, visa); si la campaña es GEN, el producto
-    const identDefecto = () => { const c = valor('campana'); return (c && c !== 'gen') ? c : valor('producto'); };
+    // Producto de la pieza por defecto: el producto principal del journey
+    const identDefecto = () => valor('producto');
     function identPieza(p) { return p.ident || identDefecto(); }
     const esProducto = (c) => CATALOGO.producto.some(([x]) => x === c);
     // Producto de la pieza (para enlaces y combos): el identificador si es producto; si no, el del journey
@@ -810,7 +812,7 @@
     function segmentosPara(sub, campana) {
         // Los del identificador (Bre-B, Visa, XPay); si no tiene, los de la campaña del journey (BREB o VISA), sea cual sea el identificador
         const g = grupoSegmentos[sub] || grupoSegmentos[campana] || null;
-        return g ? CATALOGO.segmentos[g] : [];
+        return [...(g ? CATALOGO.segmentos[g] : []), ...CATALOGO.segmentos.siempre];
     }
     // Acción de la pieza: la suya, o la del journey, o GEN
     function accionPieza(p) { return valor('accion_journey') || 'gen'; }
@@ -820,16 +822,17 @@
     function codigoCombo(p) { return comboPieza(p).map(c => c.accion + c.producto).join('-'); }
     // Content: [tribu_]identificador[-acción][_segmento]_medioN  (ej. pa-sol_email1, general_nuevos_email1, mic_crd-sol_email1)
     function subSlot(p) {
-        const id = identPieza(p), acc = accionContent(p);
-        const bloque = acc ? `${id}-${acc}` : id;
+        // Content: tribu_campaña_producto[-acción][_subsegmento]
+        const prod = identPieza(p), acc = accionContent(p);
+        const bloque = acc ? `${prod}-${acc}` : prod;
         // Solo usa el segmento si sigue disponible (ej. 'micro' desaparece si la tribu deja de ser Productiva)
         const seg = p.segmento && segmentosDisponibles(p).some(([c]) => c === p.segmento) ? p.segmento : '';
         const t = tribuPieza(p);
-        return [t, bloque, seg].filter(Boolean).join('_');
+        return [t, campanaPieza(p), bloque, seg].filter(Boolean).join('_');
     }
 
     function contentBase(p) {
-        return identPieza(p) ? subSlot(p) : '';
+        return identPieza(p) && campanaPieza(p) ? subSlot(p) : '';
     }
 
     function pintarPreviewPieza(id) {
@@ -838,7 +841,7 @@
         if (!el) return;
         const base = contentBase(p);
         const medio = p.email ? 'email' : p.whatsapp ? 'whatsapp' : p.sms ? 'sms' : 'email';
-        el.textContent = base ? `${base}_${medio}1` : 'Elige el producto principal del journey';
+        el.textContent = base ? `${base}_${medio}1` : 'Elige la campaña y el producto principal del journey';
     }
 
     function pintarPiezas() {
@@ -869,8 +872,8 @@
                     <button class="remove-btn" onclick="quitarPieza(${p.id})">✕ Quitar</button></div>
                 </div>
                 <div class="pieza-grid">
-                    <div><label>Identificador del mensaje</label>
-                        <select onchange="setPieza(${p.id}, 'ident', this.value)"><option value="">Igual al journey (${identDefecto() || '—'})</option>${opcionesAgrupadas(identificadores(), p.ident)}</select></div>
+                    <div><label>Producto de la pieza</label>
+                        <select onchange="setPieza(${p.id}, 'ident', this.value)"><option value="">Igual al journey (${identDefecto() || '—'})</option>${opcionesHTML(CATALOGO.producto, p.ident)}</select></div>
                     <div><label>Acción</label>
                         <select onchange="setPieza(${p.id}, 'accion', this.value)"><option value="">Igual al journey</option><option value="none" ${p.accion === 'none' ? 'selected' : ''}>Sin acción</option>${opcionesHTML(CATALOGO.accion.filter(([c]) => c !== 'gen'), p.accion)}</select></div>
                     ${segs.length ? `<div><label>Sub segmento</label>
@@ -939,7 +942,7 @@
         });
 
         document.getElementById('result-box-lote').style.display = 'block';
-        if (duplicado) mensaje('status-generar', `⚠️ Hay dos piezas que generan el mismo nombre (${duplicado}). Cambia el sub-contenido, el producto o la acción de una de ellas.`, 'error');
+        if (duplicado) mensaje('status-generar', `⚠️ Hay dos piezas que generan el mismo nombre (${duplicado}). Cambia el producto, la acción o el sub segmento de una de ellas.`, 'error');
     }
 
     function copiarTablaMasiva() {
@@ -1020,7 +1023,6 @@
     function inicializarTablaCodigos() {
         const cols = { 'Segmento': CATALOGO.tribu, 'Línea': CATALOGO.linea, 'Producto': CATALOGO.producto,
                        'Campaña': CATALOGO.campana, 'Tipo de base': CATALOGO.tipo_base,
-                       'Sub-contenido': CATALOGO.subcontenido,
                        'Sub segmento': Object.values(CATALOGO.segmentos).flat(), 'Acción': [...CATALOGO.accion, ...CATALOGO.accionSoloJourney] };
         const cont = document.getElementById('tabla_codigos');
         Object.entries(cols).forEach(([t, lista]) => {
