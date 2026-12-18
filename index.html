@@ -669,6 +669,26 @@
         }
     }
 
+    // Pone un buscador encima de cada lista con muchas opciones (9 o más), si todavía no tiene uno
+    const MIN_OPCIONES_BUSCADOR = 9;
+    function agregarBuscadores(raiz) {
+        raiz.querySelectorAll('select').forEach(sel => {
+            if (sel.closest('.combo-item')) return;
+            const prev = sel.previousElementSibling;
+            if (prev && prev.classList.contains('buscador')) return;
+            if ([...sel.options].filter(o => o.value).length < MIN_OPCIONES_BUSCADOR) return;
+            const label = sel.parentElement.querySelector('label');
+            const nombre = label ? label.textContent.replace('*', '').trim().toLowerCase() : 'opción';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'buscador';
+            input.autocomplete = 'off';
+            input.placeholder = 'Buscar ' + nombre;
+            input.addEventListener('input', () => filtrarOpciones(input, sel));
+            sel.parentElement.insertBefore(input, sel);
+        });
+    }
+
     function llenarSelect(id, opciones, vacio) {
         document.getElementById(id).innerHTML = opcionesHTML(opciones, '', vacio);
     }
@@ -935,6 +955,7 @@
             cont.appendChild(div);
             pintarPreviewPieza(p.id);
         });
+        agregarBuscadores(cont);
     }
 
     // ================= GENERACIÓN =================
@@ -1097,6 +1118,7 @@
         document.getElementById('campana').addEventListener('change', () => { actualizarTiposBase(); actualizarPreview(); pintarPiezas(); });
         agregarPieza();
         actualizarPreview();
+        agregarBuscadores(document.getElementById('tab-generador'));
     });
 </script>
 
