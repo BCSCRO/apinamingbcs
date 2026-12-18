@@ -378,6 +378,7 @@
             </div>
             <div>
                 <label>Tipo de base</label>
+                <input type="text" id="tipo_base_buscar" placeholder="🔍 Buscar tipo de base" oninput="filtrarOpciones(this, document.getElementById('tipo_base'))" autocomplete="off">
                 <select id="tipo_base"></select>
             </div>
             <div id="combo_journey_box" class="full-width" style="display:none;"></div>
@@ -611,6 +612,8 @@
         const actual = sel.value;
         const lista = tiposBasePara(valor('producto'), valor('campana'));
         sel.innerHTML = opcionesHTML(lista, lista.some(([c]) => c === actual) ? actual : 'gen');
+        const buscar = document.getElementById('tipo_base_buscar');
+        if (buscar) buscar.value = '';
     }
 
     let comboJourney = [];  // [{producto, accion}]
@@ -644,6 +647,22 @@
         const coinciden = CATALOGO.campana.filter(([c, l]) => q && sinTildes(c + ' ' + l).includes(q));
         if (coinciden.length === 1 && sel.value !== coinciden[0][0]) {
             sel.value = coinciden[0][0];
+            sel.dispatchEvent(new Event('change'));
+        }
+    }
+
+    // Buscador genérico: oculta las opciones que no coinciden (deja visible la elegida); si queda una sola, la elige
+    function filtrarOpciones(input, sel) {
+        const q = sinTildes(input.value.trim());
+        const coinciden = [];
+        [...sel.options].forEach(o => {
+            if (!o.value) return;
+            const match = sinTildes(o.value + ' ' + o.text).includes(q);
+            o.hidden = !!q && !match && o.value !== sel.value;
+            if (q && match) coinciden.push(o.value);
+        });
+        if (coinciden.length === 1 && sel.value !== coinciden[0]) {
+            sel.value = coinciden[0];
             sel.dispatchEvent(new Event('change'));
         }
     }
@@ -896,6 +915,7 @@
                     <div><label>Producto de la pieza</label>
                         <select onchange="setPieza(${p.id}, 'ident', this.value)"><option value="">Igual al journey (${identDefecto() || '—'})</option>${opcionesHTML(CATALOGO.producto, p.ident)}</select></div>
                     <div><label>Sub-contenido</label>
+                        <input type="text" placeholder="🔍 Buscar sub-contenido" oninput="filtrarOpciones(this, this.nextElementSibling)" autocomplete="off">
                         <select onchange="setPieza(${p.id}, 'sub', this.value)">${opcionesHTML(CATALOGO.subcontenido, p.sub || 'gen')}</select></div>
                     <div><label>Acción</label>
                         <select onchange="setPieza(${p.id}, 'accion', this.value)"><option value="">Igual al journey</option><option value="none" ${p.accion === 'none' ? 'selected' : ''}>Sin acción</option>${opcionesHTML(CATALOGO.accion.filter(([c]) => c !== 'gen'), p.accion)}</select></div>
