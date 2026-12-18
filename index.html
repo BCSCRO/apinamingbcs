@@ -211,6 +211,10 @@
             font-weight: 600; 
         }
         .copy-btn:hover { background-color: #e2e8f0; }
+        #filas-lote code { cursor: pointer; border-radius: 3px; transition: background-color .2s; }
+        #filas-lote code:hover { background-color: #e0f2fe; }
+        #filas-lote code.copiado { background-color: #bbf7d0; }
+        .tip-copiar { font-size: 11px; color: #64748b; font-weight: 400; margin-left: 8px; }
 
         .history-table-container { margin-top: 15px; overflow-x: auto; }
         table.history-table {
@@ -410,7 +414,7 @@
         <!-- RESULTADO DEL LOTE -->
         <div id="result-box-lote" class="result-box">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <strong style="font-size: 16px;">📋 Lote Generado</strong>
+                <strong style="font-size: 16px;">📋 Lote Generado <span class="tip-copiar">Clic en cualquier nombre o URL para copiarlo</span></strong>
                 <button class="copy-btn" onclick="copiarTablaMasiva()">📋 Copiar Tabla</button>
             </div>
             <div class="batch-table-wrapper">
@@ -1038,9 +1042,33 @@
         }
         btn.disabled = true;
         // Se guarda UNA fila a la vez: si se envían todas juntas, Google Sheets pisa unas con otras y se pierden registros
-        const filas = loteActualCalculado.slice();
-        const total = filas.length;
+        const terminar = () => { btn.disabled = false; btn.innerText = "💾 Registrar Lote en Google Sheets"; };
         (async () => {
+            let filas = loteActualCalculado.slice();
+            // Antes de guardar se revisa el historial para no registrar dos veces la misma fila (journey + content + URL)
+            btn.innerText = '⏳ Revisando el historial...';
+            try {
+                const hist = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "read" }) }).then(res => res.json());
+                if (!hist.success) throw new Error('sin respuesta del historial');
+                // Si el historial no trae la URL, se compara solo por journey + content
+                const conUrl = (hist.data || []).some(h => 'URL Final' in h);
+                const clave = (j, c, u) => (conUrl ? [j, c, u || ''] : [j, c]).map(x => String(x ?? '').trim()).join('|');
+                const existentes = new Set((hist.data || []).map(h => clave(h['Journey Name'], h['Message Name'], h['URL Final'])));
+                const repetidas = filas.filter(r => existentes.has(clave(r.journeyName, r.messageName, r.urlFinal)));
+                if (repetidas.length === filas.length) {
+                    mensaje('status-mensaje', `⚠️ Las ${filas.length} filas de este lote ya están en el historial. No se registró nada para no duplicar.`, 'error');
+                    terminar(); return;
+                }
+                if (repetidas.length) {
+                    const ok = confirm(`${repetidas.length} de ${filas.length} filas de este lote ya están en el historial.\n\nAceptar: registrar solo las ${filas.length - repetidas.length} filas nuevas.\nCancelar: no registrar nada.`);
+                    if (!ok) { mensaje('status-mensaje', 'Registro cancelado. No se guardó nada.', 'error'); terminar(); return; }
+                    filas = filas.filter(r => !repetidas.includes(r));
+                }
+            } catch (e) {
+                const seguir = confirm('No se pudo revisar el historial para evitar duplicados.\n\nAceptar: registrar el lote de todas formas.\nCancelar: no registrar.');
+                if (!seguir) { mensaje('status-mensaje', 'Registro cancelado. No se guardó nada.', 'error'); terminar(); return; }
+            }
+            const total = filas.length;
             let guardados = 0;
             try {
                 for (const r of filas) {
@@ -1101,6 +1129,30 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+        // Copiar con un clic cualquier nombre o URL de la tabla del lote
+        document.getElementById('filas-lote').addEventListener('click', e => {
+            const code = e.target.closest('code');
+            if (!code || code.textContent === '---') return;
+            navigator.clipboard.writeText(code.textContent).then(() => {
+                code.classList.add('copiado');
+                setTimeout(() => code.classList.remove('copiado'), 900);
+            });
+        });
+
+        // Recordar en este navegador quién diligencia (no afecta los nombres)
+        const selDil = document.getElementById('diligenciado_por'), inDil = document.getElementById('diligenciado_por_custom');
+        try {
+            const guardado = JSON.parse(localStorage.getItem('naming_diligenciado') || 'null');
+            if (guardado && [...selDil.options].some(o => o.value === guardado.v)) {
+                selDil.value = guardado.v;
+                inDil.value = guardado.custom || '';
+                gestionarOtro('diligenciado_por');
+            }
+        } catch (e) {}
+        const recordarDil = () => { try { localStorage.setItem('naming_diligenciado', JSON.stringify({ v: selDil.value, custom: inDil.value })); } catch (e) {} };
+        selDil.addEventListener('change', recordarDil);
+        inDil.addEventListener('input', recordarDil);
+
         llenarSelect('tribu', CATALOGO.tribu, '--Selecciona--');
         llenarSelect('accion_journey', [...CATALOGO.accion.filter(([c]) => c !== 'gen'), ...CATALOGO.accionSoloJourney], '--Selecciona (opcional)--');
         llenarSelect('linea', CATALOGO.linea, '--Selecciona--');

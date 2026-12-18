@@ -1,0 +1,31 @@
+name: Actualizar diccionario de códigos
+
+# Cada vez que cambia index.html, regenera taxonomia.json con los códigos del catálogo
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  taxonomia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/generar_taxonomia.js
+      - name: Guardar si cambió
+        run: |
+          if git diff --quiet -I '"generado"' -- taxonomia.json; then
+            echo "Sin cambios en los códigos"; git checkout -- taxonomia.json; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add taxonomia.json
+          git commit -m "Diccionario de códigos actualizado desde index.html"
+          git push

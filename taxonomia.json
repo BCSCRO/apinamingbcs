@@ -1,0 +1,208 @@
+{
+  "fuente": "https://bcscro.github.io/apinamingbcs/ (index.html, objeto CATALOGO)",
+  "generado": "2026-12-18T15:43:09.489Z",
+  "estructura": {
+    "journey": {
+      "formula": "j#_segmento_linea_producto[-accion]_tipobase_campana_ddmmaa",
+      "posiciones": [
+        "journey",
+        "segmento",
+        "linea",
+        "producto_accion",
+        "tipo_base",
+        "campana",
+        "fecha"
+      ]
+    },
+    "content": {
+      "formula": "segmento_campana_subcontenido_producto[-accion][_subsegmento]_medioN",
+      "posiciones": [
+        "segmento",
+        "campana",
+        "subcontenido",
+        "producto_accion",
+        "subsegmento (opcional)",
+        "medio_impacto"
+      ],
+      "nota": "El subsegmento es opcional: el último bloque siempre es medio+número (email1, whatsapp2, sms1)."
+    },
+    "separadores": {
+      "entre_posiciones": "_",
+      "producto_accion": "-"
+    },
+    "gen": "gen = no aplica"
+  },
+  "catalogo": {
+    "segmento": {
+      "per": "Personas",
+      "pen": "Pensionados",
+      "mic": "Microempresarios",
+      "pym": "PyME"
+    },
+    "linea": {
+      "adq": "Adquisición",
+      "con": "Conservación",
+      "rea": "Reactivación",
+      "prof": "Profundización",
+      "fid": "Fidelización",
+      "onb": "Onboarding",
+      "cmi": "CMI",
+      "otr": "Otras campañas",
+      "tx": "Transaccionalidad"
+    },
+    "producto": {
+      "gen": "General (sin producto)",
+      "cad": "Cuentamiga",
+      "alc": "Alcancía",
+      "tdc": "Tarjeta de crédito",
+      "td": "Tarjeta débito",
+      "crd": "Crédito libre inversión",
+      "viv": "Vivienda",
+      "lbr": "Libranza",
+      "mic": "Microcrédito",
+      "rem": "Remesas",
+      "fics": "FICS",
+      "cdt": "CDT",
+      "seg": "Seguros",
+      "cmb": "Combo (varios productos)"
+    },
+    "accion": {
+      "gen": "General / informativo",
+      "ap": "Apertura",
+      "us": "Uso",
+      "ac": "Activación",
+      "sol": "Solicitud / colocación",
+      "cdc": "Compra de cartera",
+      "ben": "Beneficios",
+      "gan": "Ganadores",
+      "ref": "Referidos",
+      "rea": "Reactivación"
+    },
+    "tipo_base": {
+      "gen": "General",
+      "pa": "Preaprobados",
+      "pasal": "Preaprobados asalariados",
+      "po": "Preoferta",
+      "vf": "Venta en frío",
+      "part": "Preaprobados retanqueo",
+      "pocdc": "Preoferta compra de cartera",
+      "cdc": "Compra de cartera",
+      "ces": "Cesión hipotecaria",
+      "hip": "Hipotecario",
+      "mej": "Mejoramiento de vivienda",
+      "ren": "Renovación",
+      "ven": "Vencimiento",
+      "rei": "Reinversión",
+      "act": "Activos",
+      "ina": "Inactivos",
+      "ofi": "Oficinas"
+    },
+    "campana": {
+      "gen": "General",
+      "onb": "Onboarding",
+      "bau": "BAU",
+      "breb": "Bre-B",
+      "visa": "Visa",
+      "tyg": "Transa y gana",
+      "pam": "Premio amigo",
+      "pamnc": "Premio Amigo no cumple",
+      "mcd": "Mastercard",
+      "nbe": "Siguiente mejor experiencia",
+      "etn": "Equipemos tu negocio",
+      "mpa": "Mi Pago Amigo",
+      "nga": "Negocio Amigo",
+      "alc": "Apertura Alcancía",
+      "siigo": "SIIGO",
+      "hop": "Hola perdido",
+      "xpay": "XPay",
+      "col": "Colmena",
+      "simp": "Simplifica",
+      "tsn": "Traiga su nómina",
+      "tsp": "Traiga su pensión",
+      "prim": "Primas (Seguros o CDT, según el producto)",
+      "bf": "Bienestar Financiero",
+      "ctg": "Contingencia",
+      "cmipy": "CMI PYMES",
+      "cmipe": "CMI Pensionados",
+      "csem": "Capital Semilla",
+      "ofi": "Oficinas",
+      "sisbcs": "Sismo Banco",
+      "sisfgs": "Sismo Fundación",
+      "ccc": "Cámara de Comercio de Cali"
+    },
+    "subcontenido": {
+      "gen": "General",
+      "breb": "Bre-B",
+      "visatd": "Visa Débito",
+      "visatdc": "Visa TDC",
+      "pam": "Premio Amigo",
+      "pamnc": "Premio Amigo no cumple",
+      "etn": "Equipemos tu negocio",
+      "tyg": "Transa y gana",
+      "xpay": "XPay",
+      "primcdt": "Primas CDT",
+      "primseg": "Primas Seguro",
+      "nga": "Negocio Amigo",
+      "mej": "Mejoramiento de vivienda"
+    },
+    "subsegmento": {
+      "nuevos": "Los Nuevos",
+      "perdidos": "Los Perdidos",
+      "sinllave": "Los Sin Llave",
+      "nequilovers": "Nequi Lovers",
+      "tradicionales": "Tradicionales",
+      "inactivos": "Inactivos",
+      "aprendices": "Aprendices",
+      "frecuentes": "Frecuentes",
+      "and": "Android",
+      "ios": "iOS",
+      "ayviv": "Ayuda vivienda",
+      "alivcob": "Alivios cobranzas",
+      "dctasa": "Crédito tasa descuento"
+    },
+    "medio": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS"
+    }
+  },
+  "subsegmentos_por_campana": {
+    "breb": [
+      "nuevos",
+      "perdidos",
+      "sinllave",
+      "nequilovers",
+      "tradicionales"
+    ],
+    "visatd": [
+      "inactivos",
+      "aprendices",
+      "frecuentes"
+    ],
+    "visatdc": [
+      "inactivos",
+      "aprendices",
+      "frecuentes"
+    ],
+    "visa": [
+      "inactivos",
+      "aprendices",
+      "frecuentes"
+    ],
+    "xpay": [
+      "and",
+      "ios"
+    ],
+    "sisbcs": [
+      "alivcob",
+      "dctasa"
+    ],
+    "sisfgs": [
+      "alivcob",
+      "dctasa"
+    ]
+  },
+  "subsegmentos_siempre": [
+    "ayviv"
+  ]
+}
