@@ -383,6 +383,7 @@
             <div id="combo_journey_box" class="full-width" style="display:none;"></div>
             <div>
                 <label>Campaña *</label>
+                <input type="text" id="campana_buscar" placeholder="🔍 Buscar campaña (código o nombre)" oninput="filtrarCampanas()" autocomplete="off">
                 <select id="campana"></select>
             </div>
             <div>
@@ -629,6 +630,22 @@
         return Object.entries(grupos).map(([g, lista]) =>
             `<optgroup label="${g}">${lista.map(([c, l]) => `<option value="${c}" ${c === actual ? 'selected' : ''}>${l}</option>`).join('')}</optgroup>`
         ).join('');
+    }
+
+    // Buscador de campañas: filtra la lista por código o nombre (sin importar tildes ni mayúsculas)
+    const sinTildes = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    function filtrarCampanas() {
+        const sel = document.getElementById('campana');
+        const actual = sel.value;
+        const q = sinTildes(document.getElementById('campana_buscar').value.trim());
+        const lista = CATALOGO.campana.filter(([c, l]) => !q || sinTildes(c + ' ' + l).includes(q) || c === actual);
+        sel.innerHTML = opcionesHTML(lista, actual, q ? `--${lista.length - (actual && !sinTildes(actual).includes(q) ? 1 : 0)} resultado(s)--` : '--Selecciona--');
+        // Si solo hay un resultado, se elige solo
+        const coinciden = CATALOGO.campana.filter(([c, l]) => q && sinTildes(c + ' ' + l).includes(q));
+        if (coinciden.length === 1 && sel.value !== coinciden[0][0]) {
+            sel.value = coinciden[0][0];
+            sel.dispatchEvent(new Event('change'));
+        }
     }
 
     function llenarSelect(id, opciones, vacio) {
