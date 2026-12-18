@@ -1,6 +1,6 @@
 {
   "fuente": "https://bcscro.github.io/apinamingbcs/ (index.html, objeto CATALOGO)",
-  "generado": "2026-12-18T20:05:34.035Z",
+  "generado": "2026-12-18T20:29:38.543Z",
   "estructura": {
     "journey": {
       "formula": "j#_segmento_linea_producto[-accion]_tipobase_campana_ddmmaa",
@@ -161,7 +161,8 @@
       "alivcob": "Alivios cobranzas",
       "dctasa": "Crédito tasa descuento",
       "ncint": "No cobro de intereses",
-      "ampl": "Ampliación plazo crédito"
+      "ampl": "Ampliación plazo crédito",
+      "aliv50": "Alivio 50% cuota"
     },
     "medio": {
       "email": "Email",
@@ -200,13 +201,15 @@
       "alivcob",
       "dctasa",
       "ncint",
-      "ampl"
+      "ampl",
+      "aliv50"
     ],
     "sisfgs": [
       "alivcob",
       "dctasa",
       "ncint",
-      "ampl"
+      "ampl",
+      "aliv50"
     ]
   },
   "subsegmentos_siempre": [

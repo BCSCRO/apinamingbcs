@@ -449,7 +449,7 @@
                 <li><strong>Campaña</strong> (BREB, VISA, HOP, PAM…): de qué campaña es el journey. Va en el journey y en el content.</li>
                 <li><strong>Tipo de base</strong> (PA, PO, VF, ACT, MEJ…): cómo se armó la base. Va en el journey.</li>
                 <li><strong>Sub-contenido</strong> (VISATD, PRIMSEG, PAMNC, ETN…): el tema de la pieza dentro de la campaña. Va en el content, después de la campaña; si no aplica, <code>gen</code>.</li>
-                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay; alivcob, dctasa, ncint, ampl de Sismo Banco y Sismo Fundación; ayviv (Ayuda vivienda) en cualquier campaña): va al final del content, antes del medio: <code>per_breb_gen_cad-us_nequilovers_email1</code>.</li>
+                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay; alivcob, dctasa, ncint, ampl, aliv50 de Sismo Banco y Sismo Fundación; ayviv (Ayuda vivienda) en cualquier campaña): va al final del content, antes del medio: <code>per_breb_gen_cad-us_nequilovers_email1</code>.</li>
                 <li><strong>Producto + Acción</strong> (CAD + apertura, ALC + uso, CRD + solicitud…): qué producto promueve la pieza y qué se le pide al cliente. Va en el content.</li>
                 <li>Si un dato no aplica se escribe <code>gen</code>. Solo se usa <code>_</code> entre posiciones; dentro de un combo se usa <code>-</code>.</li>
                 <li>Fecha siempre DDMMAA (día, mes, año; ej. 181126 = 18 de noviembre de 2026). Pruebas: empiezan con <code>test_</code>.</li>
@@ -561,7 +561,7 @@
             xpay: [['and', 'AND - Android'], ['ios', 'IOS - iOS']],
             // Sub segmentos disponibles en todas las piezas, con cualquier campaña
             siempre: [['ayviv', 'AYVIV - Ayuda vivienda']],
-            sis: [['alivcob', 'ALIVCOB - Alivios cobranzas'], ['dctasa', 'DCTASA - Crédito tasa descuento'], ['ncint', 'NCINT - No cobro de intereses'], ['ampl', 'AMPL - Ampliación plazo crédito']]
+            sis: [['alivcob', 'ALIVCOB - Alivios cobranzas'], ['dctasa', 'DCTASA - Crédito tasa descuento'], ['ncint', 'NCINT - No cobro de intereses'], ['ampl', 'AMPL - Ampliación plazo crédito'], ['aliv50', 'ALIV50 - Alivio 50% cuota']]
         },
         accion: [
             ['gen', 'GEN - General / informativo'], ['ap', 'AP - Apertura'], ['us', 'US - Uso'],
