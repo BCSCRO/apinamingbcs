@@ -1,6 +1,6 @@
 {
   "fuente": "https://bcscro.github.io/apinamingbcs/ (index.html, objeto CATALOGO)",
-  "generado": "2026-12-18T20:00:36.797Z",
+  "generado": "2026-12-18T20:05:34.035Z",
   "estructura": {
     "journey": {
       "formula": "j#_segmento_linea_producto[-accion]_tipobase_campana_ddmmaa",
@@ -160,7 +160,8 @@
       "ayviv": "Ayuda vivienda",
       "alivcob": "Alivios cobranzas",
       "dctasa": "Crédito tasa descuento",
-      "ncint": "No cobro de intereses"
+      "ncint": "No cobro de intereses",
+      "ampl": "Ampliación plazo crédito"
     },
     "medio": {
       "email": "Email",
@@ -198,12 +199,14 @@
     "sisbcs": [
       "alivcob",
       "dctasa",
-      "ncint"
+      "ncint",
+      "ampl"
     ],
     "sisfgs": [
       "alivcob",
       "dctasa",
-      "ncint"
+      "ncint",
+      "ampl"
     ]
   },
   "subsegmentos_siempre": [
