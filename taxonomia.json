@@ -1,6 +1,6 @@
 {
   "fuente": "https://bcscro.github.io/apinamingbcs/ (index.html, objeto CATALOGO)",
-  "generado": "2026-12-18T15:43:09.489Z",
+  "generado": "2026-12-18T17:03:50.260Z",
   "estructura": {
     "journey": {
       "formula": "j#_segmento_linea_producto[-accion]_tipobase_campana_ddmmaa",
@@ -128,7 +128,8 @@
       "ofi": "Oficinas",
       "sisbcs": "Sismo Banco",
       "sisfgs": "Sismo Fundación",
-      "ccc": "Cámara de Comercio de Cali"
+      "ccc": "Cámara de Comercio de Cali",
+      "rcp": "Recap"
     },
     "subcontenido": {
       "gen": "General",
