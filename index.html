@@ -314,6 +314,8 @@
         .url-row { display: grid; grid-template-columns: 60px 1fr; gap: 8px; align-items: center; margin-top: 4px; }
         .url-row span { font-size: 11px; font-weight: 700; color: #1e40af; }
         .url-row input { margin-top: 0; }
+        .buscador { padding-left: 30px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='16.5' y1='16.5' x2='21' y2='21'/%3E%3C/svg%3E") no-repeat 10px center; }
+        .buscador:focus { background-color: #f8fafc; }
     </style>
 
 </head>
@@ -378,13 +380,13 @@
             </div>
             <div>
                 <label>Tipo de base</label>
-                <input type="text" id="tipo_base_buscar" placeholder="🔍 Buscar tipo de base" oninput="filtrarOpciones(this, document.getElementById('tipo_base'))" autocomplete="off">
+                <input type="text" id="tipo_base_buscar" class="buscador" placeholder="Buscar tipo de base" oninput="filtrarOpciones(this, document.getElementById('tipo_base'))" autocomplete="off">
                 <select id="tipo_base"></select>
             </div>
             <div id="combo_journey_box" class="full-width" style="display:none;"></div>
             <div>
                 <label>Campaña *</label>
-                <input type="text" id="campana_buscar" placeholder="🔍 Buscar campaña (código o nombre)" oninput="filtrarCampanas()" autocomplete="off">
+                <input type="text" id="campana_buscar" class="buscador" placeholder="Buscar campaña" oninput="filtrarCampanas()" autocomplete="off">
                 <select id="campana"></select>
             </div>
             <div>
@@ -915,7 +917,7 @@
                     <div><label>Producto de la pieza</label>
                         <select onchange="setPieza(${p.id}, 'ident', this.value)"><option value="">Igual al journey (${identDefecto() || '—'})</option>${opcionesHTML(CATALOGO.producto, p.ident)}</select></div>
                     <div><label>Sub-contenido</label>
-                        <input type="text" placeholder="🔍 Buscar sub-contenido" oninput="filtrarOpciones(this, this.nextElementSibling)" autocomplete="off">
+                        <input type="text" class="buscador" placeholder="Buscar sub-contenido" oninput="filtrarOpciones(this, this.nextElementSibling)" autocomplete="off">
                         <select onchange="setPieza(${p.id}, 'sub', this.value)">${opcionesHTML(CATALOGO.subcontenido, p.sub || 'gen')}</select></div>
                     <div><label>Acción</label>
                         <select onchange="setPieza(${p.id}, 'accion', this.value)"><option value="">Igual al journey</option><option value="none" ${p.accion === 'none' ? 'selected' : ''}>Sin acción</option>${opcionesHTML(CATALOGO.accion.filter(([c]) => c !== 'gen'), p.accion)}</select></div>
