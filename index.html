@@ -526,7 +526,7 @@
             ['td', 'TD - Tarjeta débito'], ['crd', 'CRD - Crédito libre inversión'], ['viv', 'VIV - Vivienda'],
             ['lbr', 'LBR - Libranza'], ['mic', 'MIC - Microcrédito'], ['rem', 'REM - Remesas'],
             ['fics', 'FICS - FICS'], ['cdt', 'CDT - CDT'], ['seg', 'SEG - Seguros'],
-            ['cmb', 'CMB - Combo (varios productos)']
+            ['breb', 'BREB - Bre-B'], ['cmb', 'CMB - Combo (varios productos)']
         ],
         campana: [
             ['gen', 'GEN - General'], ['onb', 'ONB - Onboarding'], ['bau', 'BAU'],
@@ -585,7 +585,7 @@
     }
 
     // Acción por defecto de cada producto dentro de un combo
-    const accionDefecto = { crd: 'sol', mic: 'sol', lbr: 'sol', viv: 'sol', tdc: 'sol', cad: 'ap', alc: 'ap', fics: 'ap', cdt: 'ap', seg: 'ap', td: 'ac', rem: 'us' };
+    const accionDefecto = { crd: 'sol', mic: 'sol', lbr: 'sol', viv: 'sol', tdc: 'sol', cad: 'ap', alc: 'ap', fics: 'ap', cdt: 'ap', seg: 'ap', td: 'ac', rem: 'us', breb: 'us' };
 
     // De qué grupo de segmentos depende cada sub-contenido o campaña
     const grupoSegmentos = { breb: 'breb', visatd: 'visa', visatdc: 'visa', visa: 'visa', xpay: 'xpay', sisbcs: 'sis', sisfgs: 'sis' };
@@ -594,6 +594,7 @@
     // Tipos de base permitidos por producto (GEN siempre está disponible)
     const BASES_PRODUCTO = {
         cad: ['vf', 'act', 'ina'],
+        breb: ['vf', 'act', 'ina'],
         alc: ['act', 'ina'],
         tdc: ['pa', 'vf', 'cdc', 'act', 'ina'],
         td: ['act', 'ina'],
