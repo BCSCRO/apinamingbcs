@@ -446,10 +446,11 @@
         <div style="background: #f0fdf4; border: 2px solid var(--banco-green); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
             <h4 style="color: #2f855a; margin-top: 0;">Un dato, un solo lugar</h4>
             <ul style="font-size: 13px; line-height: 1.7; margin: 0; padding-left: 18px;">
+                <li><strong>Línea presupuestal</strong> (ADQ, PROF, CON, TX…): de qué línea sale el journey. Va en el journey y en el content.</li>
                 <li><strong>Campaña</strong> (BREB, VISA, HOP, PAM…): de qué campaña es el journey. Va en el journey y en el content.</li>
                 <li><strong>Tipo de base</strong> (PA, PO, VF, ACT, MEJ…): cómo se armó la base. Va en el journey.</li>
                 <li><strong>Sub-contenido</strong> (VISATD, PRIMSEG, PAMNC, ETN…): el tema de la pieza dentro de la campaña. Va en el content, después de la campaña; si no aplica, <code>gen</code>.</li>
-                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay; alivcob, dctasa, ncint, ampl, aliv50 de Sismo Banco y Sismo Fundación; ayviv (Ayuda vivienda) en cualquier campaña): va al final del content, antes del medio: <code>per_breb_gen_cad-us_nequilovers_email1</code>.</li>
+                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay; alivcob, dctasa, ncint, ampl, aliv50 de Sismo Banco y Sismo Fundación; ayviv (Ayuda vivienda) en cualquier campaña): va al final del content, antes del medio: <code>per_tx_breb_gen_cad-us_nequilovers_email1</code>.</li>
                 <li><strong>Producto + Acción</strong> (CAD + apertura, ALC + uso, CRD + solicitud…): qué producto promueve la pieza y qué se le pide al cliente. Va en el content.</li>
                 <li>Si un dato no aplica se escribe <code>gen</code>. Solo se usa <code>_</code> entre posiciones; dentro de un combo se usa <code>-</code>.</li>
                 <li>Fecha siempre DDMMAA (día, mes, año; ej. 181126 = 18 de noviembre de 2026). Pruebas: empiezan con <code>test_</code>.</li>
@@ -465,18 +466,18 @@
         </p>
 
         <h4 style="color: var(--banco-blue); margin-bottom: 12px;">2️⃣ Content Name</h4>
-        <div class="formula">{segmento}_{campaña}_{sub-contenido}_{producto}[-{acción}][_{sub segmento}]_{medio}{n}</div>
-        <p style="font-size: 12px; color: #4a5568; margin: 4px 0;"><strong>Segmento:</strong> el mismo del journey (per, pen, mic, pym). <strong>Campaña:</strong> la del journey (<code>gen</code> si no hay campaña). <strong>Sub-contenido:</strong> el tema de la pieza (visatd, primseg…); <code>gen</code> si no aplica. <strong>Producto:</strong> el de la pieza; por defecto el producto principal del journey. <strong>Acción:</strong> lo que se pide (us, ap, sol, ac, cdc…); por defecto la del journey. <strong>Sub segmento:</strong> los de Bre-B, Visa, XPay y Sismo con su campaña o sub-contenido; Ayuda vivienda (ayviv) con cualquiera. Línea, tipo de base y fecha no se repiten: ya están en el journey.</p>
+        <div class="formula">{segmento}_{línea}_{campaña}_{sub-contenido}_{producto}[-{acción}][_{sub segmento}]_{medio}{n}</div>
+        <p style="font-size: 12px; color: #4a5568; margin: 4px 0;"><strong>Segmento:</strong> el mismo del journey (per, pen, mic, pym). <strong>Línea:</strong> la línea presupuestal del journey (adq, prof, con, tx…). <strong>Campaña:</strong> la del journey (<code>gen</code> si no hay campaña). <strong>Sub-contenido:</strong> el tema de la pieza (visatd, primseg…); <code>gen</code> si no aplica. <strong>Producto:</strong> el de la pieza; por defecto el producto principal del journey. <strong>Acción:</strong> lo que se pide (us, ap, sol, ac, cdc…); por defecto la del journey. <strong>Sub segmento:</strong> los de Bre-B, Visa, XPay y Sismo con su campaña o sub-contenido; Ayuda vivienda (ayviv) con cualquiera. Tipo de base y fecha no se repiten: ya están en el journey.</p>
         <p style="font-size: 12px; color: #4a5568; margin: 8px 0 20px;">
-            Crédito libre inversión, solicitud: <code>per_gen_gen_crd-sol_email1</code><br>
-            Visa Débito frecuentes, uso: <code>per_visa_visatd_td-us_frecuentes_email1</code><br>
-            Primas Seguros: <code>per_prim_primseg_seg-ap_email1</code><br>
-            Vivienda, Ayuda vivienda: <code>per_gen_gen_viv-sol_ayviv_email1</code><br>
-            Bre-B Nequi Lovers, uso: <code>per_breb_gen_cad-us_nequilovers_email1</code>
+            Crédito libre inversión, solicitud: <code>per_prof_gen_gen_crd-sol_email1</code><br>
+            Visa Débito frecuentes, uso: <code>per_tx_visa_visatd_td-us_frecuentes_email1</code><br>
+            Primas Seguros: <code>per_fid_prim_primseg_seg-ap_email1</code><br>
+            Vivienda, Ayuda vivienda: <code>per_prof_gen_gen_viv-sol_ayviv_email1</code><br>
+            Bre-B Nequi Lovers, uso: <code>per_tx_breb_gen_cad-us_nequilovers_email1</code>
         </p>
 
         <h4 style="color: var(--banco-blue); margin-bottom: 12px;">3️⃣ Combos</h4>
-        <p style="font-size: 12px; color: #4a5568; margin: 0 0 20px;">Si el producto es <strong>CMB - Combo</strong>, en la posición de producto del content va <code>cmb</code> (ej. <code>mic_nbe_gen_cmb_email1</code>). Se marcan los productos del combo solo para armar un enlace por producto (cada uno con su UTM)</p>
+        <p style="font-size: 12px; color: #4a5568; margin: 0 0 20px;">Si el producto es <strong>CMB - Combo</strong>, en la posición de producto del content va <code>cmb</code> (ej. <code>mic_tx_nbe_gen_cmb_email1</code>). Se marcan los productos del combo solo para armar un enlace por producto (cada uno con su UTM)</p>
 
         <h4 style="color: var(--banco-blue); margin-bottom: 12px;">4️⃣ Códigos</h4>
         <div id="tabla_codigos" class="codes-grid"></div>
@@ -895,11 +896,11 @@
         // Solo usa el segmento si sigue disponible (ej. 'micro' desaparece si la tribu deja de ser Productiva)
         const seg = p.segmento && segmentosDisponibles(p).some(([c]) => c === p.segmento) ? p.segmento : '';
         const t = tribuPieza(p);
-        return [t, campanaPieza(p), subPieza(p), bloque, seg].filter(Boolean).join('_');
+        return [t, valor('linea'), campanaPieza(p), subPieza(p), bloque, seg].filter(Boolean).join('_');
     }
 
     function contentBase(p) {
-        return identPieza(p) && campanaPieza(p) ? subSlot(p) : '';
+        return identPieza(p) && campanaPieza(p) && valor('linea') ? subSlot(p) : '';
     }
 
     function pintarPreviewPieza(id) {

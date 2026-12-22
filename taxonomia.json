@@ -1,6 +1,6 @@
 {
   "fuente": "https://bcscro.github.io/apinamingbcs/ (index.html, objeto CATALOGO)",
-  "generado": "2026-12-22T13:37:31.692Z",
+  "generado": "2026-12-22T14:18:56.843Z",
   "estructura": {
     "journey": {
       "formula": "j#_segmento_linea_producto[-accion]_tipobase_campana_ddmmaa",
@@ -15,9 +15,10 @@
       ]
     },
     "content": {
-      "formula": "segmento_campana_subcontenido_producto[-accion][_subsegmento]_medioN",
+      "formula": "segmento_linea_campana_subcontenido_producto[-accion][_subsegmento]_medioN",
       "posiciones": [
         "segmento",
+        "linea",
         "campana",
         "subcontenido",
         "producto_accion",

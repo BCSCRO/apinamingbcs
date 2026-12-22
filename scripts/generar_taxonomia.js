@@ -36,8 +36,8 @@ const taxonomia = {
             posiciones: ['journey', 'segmento', 'linea', 'producto_accion', 'tipo_base', 'campana', 'fecha']
         },
         content: {
-            formula: 'segmento_campana_subcontenido_producto[-accion][_subsegmento]_medioN',
-            posiciones: ['segmento', 'campana', 'subcontenido', 'producto_accion', 'subsegmento (opcional)', 'medio_impacto'],
+            formula: 'segmento_linea_campana_subcontenido_producto[-accion][_subsegmento]_medioN',
+            posiciones: ['segmento', 'linea', 'campana', 'subcontenido', 'producto_accion', 'subsegmento (opcional)', 'medio_impacto'],
             nota: 'El subsegmento es opcional: el último bloque siempre es medio+número (email1, whatsapp2, sms1).'
         },
         separadores: { entre_posiciones: '_', producto_accion: '-' },
