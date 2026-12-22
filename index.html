@@ -450,7 +450,7 @@
                 <li><strong>Campaña</strong> (BREB, VISA, HOP, PAM…): de qué campaña es el journey. Va en el journey y en el content.</li>
                 <li><strong>Tipo de base</strong> (PA, PO, VF, ACT, MEJ…): cómo se armó la base. Va en el journey.</li>
                 <li><strong>Sub-contenido</strong> (VISATD, PRIMSEG, PAMNC, ETN…): el tema de la pieza dentro de la campaña. Va en el content, después de la campaña; si no aplica, <code>gen</code>.</li>
-                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales de Bre-B; inactivos, aprendices, frecuentes de Visa; and/ios de XPay; alivcob, dctasa, ncint, ampl, aliv50 de Sismo Banco y Sismo Fundación; ayviv (Ayuda vivienda) en cualquier campaña): va al final del content, antes del medio: <code>per_tx_breb_gen_cad-us_nequilovers_email1</code>.</li>
+                <li><strong>Sub segmento</strong> (nuevos, perdidos, sinllave, nequilovers, tradicionales, receptores de Bre-B, como campaña o producto; inactivos, aprendices, frecuentes de Visa; and/ios de XPay; alivcob, dctasa, ncint, ampl, aliv50 de Sismo Banco y Sismo Fundación; ayviv (Ayuda vivienda) en cualquier campaña): va al final del content, antes del medio: <code>per_tx_breb_gen_cad-us_nequilovers_email1</code>.</li>
                 <li><strong>Producto + Acción</strong> (CAD + apertura, ALC + uso, CRD + solicitud…): qué producto promueve la pieza y qué se le pide al cliente. Va en el content.</li>
                 <li>Si un dato no aplica se escribe <code>gen</code>. Solo se usa <code>_</code> entre posiciones; dentro de un combo se usa <code>-</code>.</li>
                 <li>Fecha siempre DDMMAA (día, mes, año; ej. 181126 = 18 de noviembre de 2026). Pruebas: empiezan con <code>test_</code>.</li>
@@ -557,7 +557,7 @@
         // Segmentos: división dentro del sub-contenido (se pegan con guion: breb-nql)
         segmentos: {
             breb: [['nuevos', 'NUEVOS - Los Nuevos'], ['perdidos', 'PERDIDOS - Los Perdidos'], ['sinllave', 'SINLLAVE - Los Sin Llave'],
-                   ['nequilovers', 'NEQUILOVERS - Nequi Lovers'], ['tradicionales', 'TRADICIONALES - Tradicionales']],
+                   ['nequilovers', 'NEQUILOVERS - Nequi Lovers'], ['tradicionales', 'TRADICIONALES - Tradicionales'], ['receptores', 'RECEPTORES - Receptores']],
             visa: [['inactivos', 'INACTIVOS - Inactivos'], ['aprendices', 'APRENDICES - Aprendices'], ['frecuentes', 'FRECUENTES - Frecuentes']],
             xpay: [['and', 'AND - Android'], ['ios', 'IOS - iOS']],
             // Sub segmentos disponibles en todas las piezas, con cualquier campaña
@@ -851,7 +851,7 @@
     function subPieza(p) { return p.sub || 'gen'; }
     function segmentosDisponibles(p) {
         const id = identPieza(p);
-        return segmentosPara(subPieza(p), campanaPieza(p));
+        return segmentosPara(subPieza(p), campanaPieza(p), productoPieza(p));
     }
 
     // Identificador del mensaje: producto, campaña, base o sub-contenido. Por defecto, el producto del journey
@@ -877,9 +877,10 @@
     // Campaña: la del journey
     function campanaPieza(p) { return valor('campana'); }
     // Segmentos: los del sub-contenido; si no tiene, los de la campaña del mensaje
-    function segmentosPara(sub, campana) {
+    function segmentosPara(sub, campana, producto) {
         // Los del identificador (Bre-B, Visa, XPay); si no tiene, los de la campaña del journey (BREB o VISA), sea cual sea el identificador
-        const g = grupoSegmentos[sub] || grupoSegmentos[campana] || null;
+        // Por sub-contenido, campaña o producto (ej. Bre-B como producto también muestra los de Bre-B)
+        const g = grupoSegmentos[sub] || grupoSegmentos[campana] || grupoSegmentos[producto] || null;
         return [...(g ? CATALOGO.segmentos[g] : []), ...CATALOGO.segmentos.siempre];
     }
     // Acción de la pieza: la suya, o la del journey, o GEN

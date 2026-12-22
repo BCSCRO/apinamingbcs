@@ -1,6 +1,6 @@
 {
   "fuente": "https://bcscro.github.io/apinamingbcs/ (index.html, objeto CATALOGO)",
-  "generado": "2026-12-22T14:18:56.843Z",
+  "generado": "2026-12-22T14:32:29.672Z",
   "estructura": {
     "journey": {
       "formula": "j#_segmento_linea_producto[-accion]_tipobase_campana_ddmmaa",
@@ -154,6 +154,7 @@
       "sinllave": "Los Sin Llave",
       "nequilovers": "Nequi Lovers",
       "tradicionales": "Tradicionales",
+      "receptores": "Receptores",
       "inactivos": "Inactivos",
       "aprendices": "Aprendices",
       "frecuentes": "Frecuentes",
@@ -178,7 +179,8 @@
       "perdidos",
       "sinllave",
       "nequilovers",
-      "tradicionales"
+      "tradicionales",
+      "receptores"
     ],
     "visatd": [
       "inactivos",
