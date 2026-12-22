@@ -1,6 +1,6 @@
 {
   "fuente": "https://bcscro.github.io/apinamingbcs/ (index.html, objeto CATALOGO)",
-  "generado": "2026-12-22T14:32:29.672Z",
+  "generado": "2026-12-22T15:52:59.705Z",
   "estructura": {
     "journey": {
       "formula": "j#_segmento_linea_producto[-accion]_tipobase_campana_ddmmaa",
@@ -78,6 +78,7 @@
       "ben": "Beneficios",
       "gan": "Ganadores",
       "ref": "Referidos",
+      "inf": "Informativo",
       "rea": "Reactivación"
     },
     "tipo_base": {
@@ -131,7 +132,8 @@
       "sisbcs": "Sismo Banco",
       "sisfgs": "Sismo Fundación",
       "ccc": "Cámara de Comercio de Cali",
-      "rcp": "Recap"
+      "rcp": "Recap",
+      "bcx": "Bancoldex"
     },
     "subcontenido": {
       "gen": "General",
